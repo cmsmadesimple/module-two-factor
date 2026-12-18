@@ -18,8 +18,7 @@ if (isset($params['submit_credits'])) {
     if (empty($product_key)) {
         $this->SetError($this->Lang('error_empty_license'));
     } else {
-        $config = cms_utils::get_config();
-        $domain = $_SERVER['HTTP_HOST'];
+        $domain = TwoFactorCore::site_domain();
         
         $result = TwoFactorAPI::validate_license($product_key, $domain);
         
@@ -34,7 +33,7 @@ if (isset($params['submit_credits'])) {
             }
         } else {
             $error = isset($result['error']) ? $result['error'] : $this->Lang('error_invalid_license');
-            $this->SetError($error);
+            $this->SetError(htmlspecialchars($error, ENT_QUOTES, 'UTF-8'));
         }
     }
     
@@ -99,34 +98,22 @@ $sms_available = $this->GetPreference('twofactor_sms_available', false);
 $twilio_enabled = $this->GetPreference('twofactor_twilio_enabled', false);
 $smscredit_enabled = $this->GetPreference('twofactor_smscredit_enabled', 0);
 $credits_remaining = 0;
-$license_plan = '';
 
 if (!empty($product_key)) {
-    $domain = $_SERVER['HTTP_HOST'];
+    $domain = TwoFactorCore::site_domain();
     $result = TwoFactorAPI::validate_license($product_key, $domain);
     
     if ($result && isset($result['valid']) && $result['valid'] === true) {
         $credits_remaining = isset($result['credits_remaining']) ? $result['credits_remaining'] : 0;
-        $license_plan = isset($result['plan']) ? $result['plan'] : '';
     }
 }
-
-
-
-$api_key = $this->GetPreference('twofactor_twilio_api_key', '');
-$api_secret = $this->GetPreference('twofactor_twilio_api_secret', '');
-$service_sid = $this->GetPreference('twofactor_twilio_service_sid', '');
 
 $tpl = $smarty->CreateTemplate($this->GetTemplateResource('smssettings.tpl'), null, null, $smarty);
 $tpl->assign('show_sms_heading', !$show_tabs);
 $tpl->assign('twofactor_csrf', TwoFactorCore::csrf_token('sms_settings'));
-$tpl->assign('product_key', $product_key);
+$tpl->assign('has_product_key', !empty($product_key));
 $tpl->assign('sms_available', $sms_available);
 $tpl->assign('twilio_enabled', $twilio_enabled);
 $tpl->assign('smscredit_enabled', $smscredit_enabled);
-$tpl->assign('credits_remaining', $credits_remaining);
-$tpl->assign('license_plan', $license_plan);
-$tpl->assign('api_key', $api_key);
-$tpl->assign('api_secret', $api_secret);
-$tpl->assign('service_sid', $service_sid);
+$tpl->assign('credits_remaining', (int)$credits_remaining);
 $tpl->display();

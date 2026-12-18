@@ -25,7 +25,7 @@
     <div class="pageoverflow">
         <p class="pagetext">{$mod->Lang('product_key')} {if $smscredit_enabled}{$mod->Lang('sms_credits_active', $credits_remaining)}{/if}:</p>
         <p class="pageinput">
-            <input type="text" name="{$actionid}product_key" value="{$product_key}" size="50" placeholder="XXXX-XXXX-XXXX-XXXX" />
+            <input type="password" name="{$actionid}product_key" value="" autocomplete="new-password" size="50" placeholder="XXXX-XXXX-XXXX-XXXX" />
             <br/><span class="help">{$mod->Lang('product_key_help')}</span>
         </p>
     </div>
@@ -33,7 +33,7 @@
     <div class="pageoverflow">
         <p class="pageinput">
             <input type="submit" name="{$actionid}submit_credits" value="{$mod->Lang('save_product_key')}" class="pagebutton" />
-            {if $product_key}
+            {if $has_product_key}
             <input type="submit" name="{$actionid}remove_credits" value="{$mod->Lang('remove_license')}" class="pagebutton" onclick="return confirm('{$mod->Lang('confirm_remove_license')}');" />
             {/if}
 
@@ -52,21 +52,21 @@
     <div class="pageoverflow">
         <p class="pagetext">{$mod->Lang('twilio_api_key_sid')}:</p>
         <p class="pageinput">
-            <input type="text" name="{$actionid}api_key" value="{$api_key}" size="50" />
+            <input type="text" name="{$actionid}api_key" value="" autocomplete="new-password" size="50" />
         </p>
     </div>
     
     <div class="pageoverflow">
         <p class="pagetext">{$mod->Lang('twilio_api_secret')}:</p>
         <p class="pageinput">
-            <input type="text" name="{$actionid}api_secret" value="{$api_secret}" size="50" />
+            <input type="password" name="{$actionid}api_secret" value="" autocomplete="new-password" size="50" />
         </p>
     </div>
     
     <div class="pageoverflow">
         <p class="pagetext">{$mod->Lang('twilio_service_sid')}:</p>
         <p class="pageinput">
-            <input type="text" name="{$actionid}service_sid" value="{$service_sid}" size="50" />
+            <input type="text" name="{$actionid}service_sid" value="" autocomplete="new-password" size="50" />
             <br/><span class="help">{$mod->Lang('twilio_service_sid_help')}</span>
         </p>
     </div>

@@ -7,7 +7,7 @@ $can_sms = $this->CheckPermission(TwoFactor::MANAGE_SMS_PERM);
 if (!$can_manage && !$can_sms) return;
 
 $pro = cms_utils::get_module('TwoFactorPro');
-$is_pro_installed = is_object($pro);
+$is_pro_installed = $can_manage && is_object($pro);
 $is_pro_active = $is_pro_installed && TwoFactor::IsProActive();
 $config = cms_config::get_instance();
 $show_debug = $can_manage && !empty($config['twofactor_debug_mode']) && $config['twofactor_debug_mode'] == '1';

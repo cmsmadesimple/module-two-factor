@@ -1,6 +1,6 @@
 <h3>{$mod->Lang('setup_sms')}</h3>
 
-{if $message != ''}<div class="{$message.class}"><p class="pagemessage">{$message.text}</p></div>{/if}
+{if $message != ''}<div class="{$message.class}"><p class="pagemessage">{$message.text|escape}</p></div>{/if}
 
 {if !$twilio_configured}
   <div class="pageoverflow">
@@ -17,7 +17,7 @@
     <input type="hidden" name="twofactor_csrf" value="{$twofactor_csrf}" />
     {if $pending_phone && !$is_enabled}
       <div class="pageoverflow">
-        <p class="pagetext">{$mod->Lang('verification_code_sent', $pending_phone)}</p>
+        <p class="pagetext">{$mod->Lang('verification_code_sent', $pending_phone)|escape}</p>
       </div>
       
       <div class="pageoverflow">
@@ -42,7 +42,7 @@
       </div>
       
       <div class="pageoverflow">
-        <p class="pagetext">{$mod->Lang('sms_enabled_info', $phone)}</p>
+        <p class="pagetext">{$mod->Lang('sms_enabled_info', $phone)|escape}</p>
       </div>
       
       <div class="pageoverflow">

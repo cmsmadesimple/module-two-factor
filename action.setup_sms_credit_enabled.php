@@ -127,7 +127,6 @@ if (!empty($product_key)) {
 }
 
 $tpl = $smarty->CreateTemplate($this->GetTemplateResource('setup_sms_credit_enabled.tpl'), null, null, $smarty);
-$tpl->assign('product_key', $product_key);
 $tpl->assign('credits_remaining', $credits_remaining);
 $tpl->assign('license_plan', $license_plan);
 $tpl->assign('phone', $phone);

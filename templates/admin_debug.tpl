@@ -43,4 +43,10 @@
 </table>
 {/if}
 
-<p><a href="{$clear_url}" onclick="return confirm('Are you sure you want to clear all preferences?');">Clear All Preferences</a></p>
+{if $reset_token}
+  {form_start action='defaultadmin'}
+    <input type="hidden" name="twofactor_csrf" value="{$reset_token}" />
+    <button type="submit" name="{$actionid}clear_sms_prefs" value="1"
+            onclick="return confirm('Clear the saved SMS credentials and settings?');">Clear SMS settings</button>
+  {form_end}
+{/if}

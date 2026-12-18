@@ -3,7 +3,7 @@
     
     {if $error}
         <div class="pageerrorcontainer">
-            <p class="pageerror">{$error}</p>
+            <p class="pageerror">{$error|escape}</p>
         </div>
     {/if}
     
@@ -23,19 +23,19 @@
                 {foreach $logs as $log}
                     <tr>
                         <td>{$log.timestamp|cms_date_format}</td>
-                        <td>{$log.phone|default:'-'}</td>
-                        <td>{$log.country|default:'-'}</td>
+                        <td>{$log.phone|default:'-'|escape}</td>
+                        <td>{$log.country|default:'-'|escape}</td>
                         <td>
                             {if isset($log.status) && ($log.status == 'success' || $log.status == 'approved')}
                                 <span style="color: green;">✓ Success</span>
                             {elseif isset($log.status) && $log.status == 'failed'}
                                 <span style="color: red;">✗ Failed</span>
                             {else}
-                                {$log.status|default:'-'}
+                                {$log.status|default:'-'|escape}
                             {/if}
                         </td>
-                        <td>{$log.amount|default:'0'}</td>
-                        <td>{$log.type|default:'-'}</td>
+                        <td>{$log.amount|default:'0'|escape}</td>
+                        <td>{$log.type|default:'-'|escape}</td>
                     </tr>
                 {/foreach}
             </tbody>
