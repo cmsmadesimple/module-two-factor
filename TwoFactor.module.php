@@ -267,6 +267,7 @@ class TwoFactor extends CMSModule
         if (strpos($file, $base_dir) !== 0) return '';
         $markdown = file_get_contents($file);
         if (!$markdown) return '';
+        require_once __DIR__.'/lib/class.TwoFactorSmarty.php';
         return TwoFactorSmarty::mdToHTML($markdown);
     }
 
