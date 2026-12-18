@@ -17,6 +17,11 @@
   <div id="hooks">
     Hooks
   </div>
+  {if !$have_2fpro}
+  <div id="get_pro">
+    Get Pro
+  </div>
+  {/if}
 </div>
 
 <div class="clearb"></div>
@@ -40,6 +45,11 @@
     <div id="hooks_c">
     {include file='module_file_tpl:TwoFactor;help_hooks_tab.tpl'}
   </div>
+  {if !$have_2fpro}
+  <div id="get_pro_c">
+    {include file='module_file_tpl:TwoFactor;help_upgrade_tab.tpl'}
+  </div>
+  {/if}
 
 
   <div class="clearb"></div>

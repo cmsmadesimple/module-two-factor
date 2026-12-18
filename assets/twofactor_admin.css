@@ -106,3 +106,21 @@ a.cta.xlarge .ui-myicon.my-icon-star {
     border: 1px solid rgba(0,0,0,.1);
     box-shadow: 0 1px 1px 0 rgba(0,0,0,.1);
 }
+
+.tf-settings-section {
+    margin: 14px 0;
+    padding: 0 14px;
+    border: 1px solid #d5e0e8;
+    border-radius: 4px;
+}
+.tf-settings-section > summary {
+    display: list-item;
+    padding: 12px 0;
+    font-weight: bold;
+    color: #205777;
+    cursor: pointer;
+}
+.tf-settings-section[open] > summary {
+    border-bottom: 1px solid #d5e0e8;
+    margin-bottom: 12px;
+}

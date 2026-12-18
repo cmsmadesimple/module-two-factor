@@ -27,7 +27,7 @@
 {if $have_2fpro}
 <h3>TwoFactor Pro Email Templates</h3>
 
-<p>TwoFactor Pro adds additional customizable email templates. Configure these in <strong>TwoFactor Settings > Templates</strong> tab:</p>
+<p>TwoFactor Pro adds additional customizable email templates. Configure these in <strong>TwoFactor Settings &gt; Pro &gt; Templates</strong>:</p>
 
 <h4>Password Reset Email</h4>
 <p>Sent when a user is forced to reset their password after excessive failed attempts.</p>

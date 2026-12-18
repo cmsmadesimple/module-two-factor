@@ -4,7 +4,7 @@
 
 <h3>License Activation</h3>
 <ol>
-  <li>Go to <strong>TwoFactor Settings > License</strong> tab</li>
+  <li>Go to <strong>TwoFactor Settings &gt; Pro &gt; Pro License</strong></li>
   <li>Enter your license key</li>
   <li>Click "Verify License"</li>
 </ol>
@@ -53,7 +53,7 @@
 
 <h3>User Management</h3>
 
-<p>View and manage all users' 2FA status from <strong>TwoFactor Settings > User Management</strong> tab:</p>
+<p>View and manage all users' 2FA status from <strong>TwoFactor Settings &gt; Pro &gt; User Management</strong>:</p>
 <ul>
   <li>See which users have 2FA enabled</li>
   <li>View primary authentication method for each user</li>
@@ -91,7 +91,7 @@
 </ul>
 
 <h4>Key Management Dashboard</h4>
-<p>Admins can view and manage all users' registered keys from <strong>TwoFactor Settings &gt; User Management</strong>:</p>
+<p>Admins can view and manage all users' registered keys from <strong>TwoFactor Settings &gt; Pro &gt; User Management</strong>:</p>
 <ul>
   <li>See all registered keys across all users</li>
   <li>View key type, authenticator name (auto-detected via AAGUID), registration date, and last used date</li>
@@ -108,7 +108,7 @@
 
 <h3>Email Templates</h3>
 
-<p>Customize security notification emails from <strong>TwoFactor Settings > Email Templates</strong> tab:</p>
+<p>Customize security notification emails from <strong>TwoFactor Settings &gt; Pro &gt; Templates</strong>:</p>
 <ul>
   <li><strong>Account Locked:</strong> Sent when user is locked out</li>
   <li><strong>Password Reset Required:</strong> Sent when password reset is triggered</li>

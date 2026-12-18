@@ -1,7 +1,7 @@
 <h3>For Administrators</h3>
 
 <h4>1. Configure SMS Settings (Optional)</h4>
-<p>Go to <strong>TwoFactor Settings > SMS Settings</strong> tab:</p>
+<p>Open <strong>TwoFactor Settings</strong>. If Pro is installed, select <strong>SMS Settings</strong>.</p>
 
 <p><strong>Option A: Managed SMS credits</strong></p>
 <ol>
