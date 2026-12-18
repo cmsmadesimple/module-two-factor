@@ -33,6 +33,7 @@ if (isset($params['generate'])) {
     
     $tpl = $smarty->CreateTemplate($this->GetTemplateResource('setup_backup_codes.tpl'), null, null, $smarty);
     $tpl->assign('codes', $codes);
+    $tpl->assign('module_url', $this->GetModuleURLPath());
     $tpl->assign('new_codes', true);
     $tpl->display();
     return;

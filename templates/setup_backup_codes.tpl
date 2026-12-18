@@ -9,19 +9,18 @@
   </div>
   
   <div class="pageoverflow">
-    <p class="pageinput">
-      <div style="background:#f5f5f5;padding:20px;font-family:monospace;font-size:14px;overflow-wrap:anywhere;">
-        {foreach $codes as $code}
-          <div style="padding:5px;">{$code}</div>
-        {/foreach}
-      </div>
-    </p>
+    <div class="pageinput" id="twofactor-backup-codes" style="background:#f5f5f5;padding:20px;font-family:monospace;font-size:14px;overflow-wrap:anywhere;">
+      {foreach $codes as $code}
+        <div style="padding:5px;">{$code|escape}</div>
+      {/foreach}
+    </div>
   </div>
-  
+
+  <script type="module" src="{$module_url|escape:'html'}/assets/twofactor_backup_codes.js"></script>
   {form_start action='setup_backup_codes'}
-    <input type="hidden" name="twofactor_csrf" value="{$twofactor_csrf}" />
     <div class="pageoverflow">
       <p class="pageinput">
+        <button type="button" data-ui-icon="ui-icon-arrowthickstop-1-s" id="twofactor-download-codes" hidden>{$mod->Lang('download_backup_codes')|escape}</button>
         <input type="submit" name="{$actionid}cancel" value="{$mod->Lang('back')}" />
       </p>
     </div>

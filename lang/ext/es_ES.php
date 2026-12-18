@@ -122,6 +122,7 @@ $lang['disable_backup_codes'] = 'Deshabilitar códigos de respaldo';
 $lang['confirm_disable'] = '¿Está seguro de que desea deshabilitar los códigos de respaldo?';
 $lang['backup_codes_disabled'] = 'Se han desactivado los códigos de respaldo.';
 $lang['backup_codes_setup_info'] = 'Genere códigos de respaldo para usarlos como método de autenticación alternativo.';
+$lang['download_backup_codes'] = 'Descargar códigos de respaldo';
 $lang['generate_codes'] = 'Generar códigos de respaldo';
 $lang['premium_title'] = 'Doble factor Pro';
 $lang['activate_your_license'] = 'Activa tu licencia';

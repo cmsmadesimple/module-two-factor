@@ -122,6 +122,7 @@ $lang['disable_backup_codes'] = 'Poista varmuuskopiokoodit käytöstä';
 $lang['confirm_disable'] = 'Haluatko varmasti poistaa varmuuskopiokoodit käytöstä?';
 $lang['backup_codes_disabled'] = 'Varmuuskopiokoodit on poistettu käytöstä.';
 $lang['backup_codes_setup_info'] = 'Luo varmuuskopiokoodit käytettäväksi varatunnistusmenetelmänä.';
+$lang['download_backup_codes'] = 'Lataa varmuuskopiokoodit';
 $lang['generate_codes'] = 'Luo varmuuskopiokoodit';
 $lang['premium_title'] = 'TwoFactor Pro';
 $lang['activate_your_license'] = 'Aktivoi lisenssi';

@@ -122,6 +122,7 @@ $lang['disable_backup_codes'] = 'Backup-Codes deaktivieren';
 $lang['confirm_disable'] = 'Möchten Sie die Backup-Codes wirklich deaktivieren?';
 $lang['backup_codes_disabled'] = 'Backup-Codes wurden deaktiviert.';
 $lang['backup_codes_setup_info'] = 'Generieren Sie Backup-Codes, die Sie als Fallback-Authentifizierungsmethode verwenden können.';
+$lang['download_backup_codes'] = 'Backup-Codes herunterladen';
 $lang['generate_codes'] = 'Generieren Sie Backup-Codes';
 $lang['premium_title'] = 'TwoFactor Pro';
 $lang['activate_your_license'] = 'Aktiviere deine Lizenz';

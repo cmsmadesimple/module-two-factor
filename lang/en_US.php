@@ -137,6 +137,7 @@ $lang['disable_backup_codes'] = 'Disable Backup Codes';
 $lang['confirm_disable'] = 'Are you sure you want to disable backup codes?';
 $lang['backup_codes_disabled'] = 'Backup codes have been disabled.';
 $lang['backup_codes_setup_info'] = 'Generate backup codes to use as a fallback authentication method.';
+$lang['download_backup_codes'] = 'Download Backup Codes';
 $lang['generate_codes'] = 'Generate Backup Codes';
 
 // Premium Tab

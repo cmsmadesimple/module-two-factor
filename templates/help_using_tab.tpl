@@ -49,7 +49,7 @@
 <ol>
   <li>Click "Configure" for Backup Codes</li>
   <li>Click "Generate Backup Codes"</li>
-  <li>Save codes in a secure location (each code works only once)</li>
+  <li>Click "Download Backup Codes" before leaving the page. Store the plain text file securely. Each code works once.</li>
 </ol>
 
 <h5>Passkey (Biometrics / Device)</h5>

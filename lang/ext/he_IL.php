@@ -122,6 +122,7 @@ $lang['disable_backup_codes'] = 'השבת קודי גיבוי';
 $lang['confirm_disable'] = 'האם אתה בטוח שאתה רוצה להשבית קודי גיבוי?';
 $lang['backup_codes_disabled'] = 'קודי הגיבוי הושבתו.';
 $lang['backup_codes_setup_info'] = 'צור קודי גיבוי לשימוש כשיטת אימות חזרה.';
+$lang['download_backup_codes'] = 'הורדת קודי גיבוי';
 $lang['generate_codes'] = 'צור קודי גיבוי';
 $lang['premium_title'] = 'דו-פקטור פרו';
 $lang['activate_your_license'] = 'הפעל את הרישיון שלך';
