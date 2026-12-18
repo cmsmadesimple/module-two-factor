@@ -220,6 +220,8 @@ $lang['2fa_required_message'] = 'Your administrator has enabled mandatory two-fa
 $lang['permission_denied'] = 'Permission denied. You do not have access to this feature.';
 
 // SMS Settings
+$lang['sms_provider_label'] = 'SMS provider';
+$lang['sms_provider_prepaid'] = 'Prepaid SMS credits (Pixel Solutions)';
 $lang['sms_settings'] = 'SMS Settings';
 $lang['sms_credits_option'] = 'Option 1: SMS Credits from Pixel Solutions';
 $lang['sms_credits_description'] = 'Don\'t have Twilio? Purchase prepaid SMS credits:';

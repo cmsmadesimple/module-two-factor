@@ -7,6 +7,12 @@ if (!TwoFactorCore::can_manage_methods(get_userid(false))) {
     return;
 }
 
+// A stale settings link must not submit through a different SMS provider.
+if (!$this->GetPreference('twofactor_smscredit_enabled', false)) {
+    $this->RedirectToAdminTab('', '', 'setup_sms');
+    return;
+}
+
 $uid = get_userid();
 if (isset($params['cancel'])) {
     unset($_SESSION['twofactor_sms_pending'][$uid]['setup_sms_credit_enabled']);

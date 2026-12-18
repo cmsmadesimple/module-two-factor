@@ -1,5 +1,11 @@
 <h3>{$mod->Lang('setup_sms')}</h3>
 
+{if $twilio_configured}
+  <p class="information">
+    {$mod->Lang('sms_provider_label')|escape}: <strong>Twilio Verify</strong>
+  </p>
+{/if}
+
 {if $message != ''}<div class="{$message.class}"><p class="pagemessage">{$message.text|escape}</p></div>{/if}
 
 {if !$twilio_configured}

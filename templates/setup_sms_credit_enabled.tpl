@@ -1,5 +1,11 @@
 <h3>{$mod->Lang('setup_sms')}</h3>
 
+{if $credits_configured}
+  <p class="information">
+    {$mod->Lang('sms_provider_label')|escape}: <strong>{$mod->Lang('sms_provider_prepaid')|escape}</strong>
+  </p>
+{/if}
+
 {if $message != ''}<div class="{$message.class}"><p class="pagemessage">{$message.text|escape}</p></div>{/if}
 
 {if !$credits_configured}
@@ -9,7 +15,7 @@
   
   <div class="pageoverflow">
     <p class="pageinput">
-      <a href="{cms_action_url action='defaultadmin' active_tab='smscredit'}">{$mod->Lang('configure_twilio')}</a>
+      <a href="{cms_action_url action='defaultadmin' active_tab='sms'}">{$mod->Lang('sms_settings')}</a>
     </p>
   </div>
 {else}
