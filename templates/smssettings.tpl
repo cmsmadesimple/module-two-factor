@@ -35,8 +35,19 @@
             {if $product_key}
             <input type="submit" name="{$actionid}remove_credits" value="{$mod->Lang('remove_license')}" class="pagebutton" onclick="return confirm('{$mod->Lang('confirm_remove_license')}');" />
             {/if}
+
+            <a href="https://pixelsolutions.biz/plugins/twofactor/" target="_blank" rel="noopener noreferrer" class="cta" data-icon="my-icon-star" style="margin-left: 10px;">{$mod->Lang('purchase_credits')}</a>
         </p>
     </div>
+<div class="pageoverflow">
+  <p>Don't have Twilio? Purchase prepaid SMS credits:</p>
+  <ul>
+    <li><a href="https://pixelsolutions.biz/index.php?mact=CMSMSStripe,cntnt01,create-checkout-session,0&amp;cntnt01price_id=price_1SyyX6EOgzl4JfxmAbjvdFUM&amp;cntnt01returnid=82" target="_blank" rel="noopener noreferrer">Starter - 500 credits ($9.99)</a> - Covers ≈ 70 US verifications</li>
+    <li><a href="https://pixelsolutions.biz/index.php?mact=CMSMSStripe,cntnt01,create-checkout-session,0&amp;cntnt01price_id=price_1SxUSGEOgzl4JfxmIeq4vMy5&amp;cntnt01returnid=82" target="_blank" rel="noopener noreferrer">Growth - 2000 credits ($29.99)</a> - Covers ≈ 285 US verifications</li>
+    <li><a href="https://pixelsolutions.biz/index.php?mact=CMSMSStripe,cntnt01,create-checkout-session,0&amp;cntnt01price_id=price_1SyyY6EOgzl4JfxmgHt8lSLt&amp;cntnt01returnid=82" target="_blank" rel="noopener noreferrer"><strong>Pro - 5000 credits ($59.99)</strong></a> - Covers ≈ 714 US verifications</li>
+    <li><a href="https://pixelsolutions.biz/index.php?mact=CMSMSStripe,cntnt01,create-checkout-session,0&amp;cntnt01price_id=price_1SyyYUEOgzl4JfxmNOXGQouf&amp;cntnt01returnid=82" target="_blank" rel="noopener noreferrer">Agency - 20000 credits ($199)</a> - Covers ≈ 2,857 US verifications</li>
+  </ul>
+</div>
     {form_end}
 </fieldset>
 
