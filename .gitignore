@@ -1,0 +1,7 @@
+moduleinfo.ini
+releases/
+composer.json
+composer.lock
+.amazonq
+.vscode/
+build/
