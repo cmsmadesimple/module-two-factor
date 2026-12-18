@@ -1,0 +1,6 @@
+{
+    "license": "MIT",
+    "require": {
+        "robthree/twofactorauth": "^2.1"
+    }
+}

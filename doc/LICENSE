@@ -1,7 +1,7 @@
 MIT License
 
-Copyright (c) 2025 Pixel Solutions
-Contributed to the CMS Made Simple Foundation project.
+TwoFactor (c) 2025 Pixel Solutions (info@pixelsolutions.biz)
+Copyright (c) 2026 CMS Made Simple Foundation (foundation@cmsmadesimple.org)
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal
@@ -20,3 +20,14 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
+
+Third-Party Libraries
+---------------------
+
+qrcode-generator 2.0.4
+Copyright (c) 2009 Kazuhiko Arase
+MIT License (see assets/vendor/qrcode-generator/LICENSE)
+
+TwoFactorAuth 2.1.0 (robthree/twofactorauth)
+Copyright (c) 2014-2021 Rob Janssen and contributors
+MIT License (see vendor/robthree/twofactorauth/LICENSE)
