@@ -10,6 +10,11 @@ if (isset($params['cancel'])) {
 
 header('Cache-Control: no-store');
 $uid = get_userid();
+if (array_intersect(['generate', 'disable'], array_keys($params)) && !TwoFactorCore::valid_csrf('setup_backup_codes')) {
+    $this->SetError($this->Lang('error_invalid_csrf'));
+    $this->RedirectToAdminTab('', '', 'user_prefs');
+    return;
+}
 $provider = TwoFactorProviderBackupCodes::get_instance();
 
 // Handle generate
@@ -31,6 +36,11 @@ if (isset($params['generate'])) {
 
 // Handle disable
 if (isset($params['disable'])) {
+    if (TwoFactorUserMeta::get_primary_provider($uid) === 'TwoFactorProviderBackupCodes') {
+        $this->SetError($this->Lang('change_primary_first'));
+        $this->RedirectToAdminTab('', '', 'user_prefs');
+        return;
+    }
     TwoFactorCore::disable_provider_for_user($uid, 'TwoFactorProviderBackupCodes');
     $provider->set_codes($uid, []);
     $this->SetMessage($this->Lang('backup_codes_disabled'));
@@ -45,4 +55,5 @@ $tpl = $smarty->CreateTemplate($this->GetTemplateResource('setup_backup_codes.tp
 $tpl->assign('remaining', count($codes));
 $tpl->assign('is_enabled', $is_enabled);
 $tpl->assign('new_codes', false);
+$tpl->assign('twofactor_csrf', TwoFactorCore::csrf_token('setup_backup_codes'));
 $tpl->display();

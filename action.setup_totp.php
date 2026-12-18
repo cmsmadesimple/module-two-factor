@@ -41,6 +41,11 @@ if (!$is_configured && isset($params['verify'])) {
 
 // Handle reset
 if ($is_configured && isset($params['reset'])) {
+    if (TwoFactorUserMeta::get_primary_provider($uid) === 'TwoFactorProviderTOTP') {
+        $this->SetError($this->Lang('change_primary_first'));
+        $this->RedirectToAdminTab('', '', 'user_prefs');
+        return;
+    }
     unset($_SESSION['twofactor_enrollment'][$uid]);
     $provider->delete_user_totp_key($uid);
     TwoFactorCore::disable_provider_for_user($uid, 'TwoFactorProviderTOTP');

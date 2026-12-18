@@ -15,6 +15,7 @@
 {else}
 
   {form_start action='setup_sms_credit_enabled'}
+    <input type="hidden" name="twofactor_csrf" value="{$twofactor_csrf}" />
     {if $pending_phone && !$is_enabled}
       <div class="pageoverflow">
         <p class="pagetext">{$mod->Lang('verification_code_sent', $pending_phone)}</p>

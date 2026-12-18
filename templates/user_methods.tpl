@@ -13,6 +13,7 @@
 
   <p class="pagetext">{$mod->Lang('primary_method_info')}:</p>
   {form_start action='user_prefs' active_tab='methods'}
+    <input type="hidden" name="twofactor_csrf" value="{$primary_csrf}" />
     <div class="pageoverflow">
       <p class="pageinput">
         <select name="{$actionid}set_primary" id="primary_method">

@@ -21,6 +21,10 @@ $send_json = static function ($data): never {
     exit;
 };
 
+if (in_array($op, ['register', 'remove'], true) && !TwoFactorCore::valid_csrf('passkey_' . $op)) {
+    $send_json(['success' => false, 'error' => $this->Lang('error_invalid_csrf')]);
+}
+
 switch ($op) {
     case 'get_reg_options':
         $username = get_username($uid);
@@ -39,6 +43,9 @@ switch ($op) {
 
     case 'remove':
         try {
+            if (TwoFactorUserMeta::get_primary_provider($uid) === 'TwoFactorProviderPasskey') {
+                $send_json(['success' => false, 'error' => $this->Lang('change_primary_first')]);
+            }
             $provider->delete_credential($uid);
             // If no Pro keys remain either, disable the provider
             $has_keys = false;

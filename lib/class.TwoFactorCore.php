@@ -109,8 +109,8 @@ class TwoFactorCore
             return false;
         }
         
-        // Verify the primary provider is actually available
-        return self::get_primary_provider_for_user($user_id) !== null;
+        // An unavailable provider must never turn a protected login into password-only access.
+        return true;
     }
 
     public static function enable_provider_for_user($user_id, $provider_key)

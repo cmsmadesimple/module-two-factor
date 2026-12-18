@@ -7,7 +7,11 @@ $uid = get_userid(false);
 // Handle set primary
 if (isset($params['set_primary'])) {
     $primary_value = $params['set_primary'];
-    if (!empty($primary_value)) {
+    if (!TwoFactorCore::valid_csrf('primary')) {
+        $this->SetError($this->Lang('error_invalid_csrf'));
+    } elseif (is_string($primary_value) && ($primary_value === 'disabled'
+        || ($primary_value !== 'TwoFactorProviderBackupCodes'
+            && isset(TwoFactorCore::get_available_providers_for_user($uid)[$primary_value])))) {
         TwoFactorCore::set_primary_provider($uid, $primary_value);
         $this->SetMessage($this->Lang('primary_updated'));
     }
@@ -38,6 +42,7 @@ foreach ($providers as $key => $provider) {
 
 $smarty = cmsms()->GetSmarty();
 $tpl = $smarty->CreateTemplate($this->GetTemplateResource('user_methods.tpl'), null, null, $smarty);
+$tpl->assign('primary_csrf', TwoFactorCore::csrf_token('primary'));
 $tpl->assign('providers', $providers);
 $tpl->assign('enabled_providers', $enabled_providers);
 $tpl->assign('primary_provider', $primary_provider);

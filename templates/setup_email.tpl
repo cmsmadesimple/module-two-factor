@@ -1,6 +1,7 @@
 <h3>{$mod->Lang('setup_email')}</h3>
 
 {form_start}
+    <input type="hidden" name="twofactor_csrf" value="{$twofactor_csrf}" />
 {if $user_email}
   <div class="pageoverflow">
     <p class="pagetext">{$mod->Lang('email_setup_info', $user_email)}</p>

@@ -135,7 +135,8 @@ if (isset($_SESSION['twofactor_override_provider'])) {
 
 if (!$provider) {
     unset($_SESSION['cms_pending_auth_userid'], $_SESSION['cms_pending_effective_userid'], $_SESSION['cms_pending_auth_time']);
-    redirect($config['admin_url'] . '/login.php');
+    http_response_code(403);
+    echo htmlspecialchars($this->Lang('factor_unavailable'), ENT_QUOTES, 'UTF-8');
     exit;
 }
 

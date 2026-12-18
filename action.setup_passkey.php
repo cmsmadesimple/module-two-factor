@@ -57,4 +57,6 @@ $tpl->assign('webauthn_supported', $webauthn_supported);
 $tpl->assign('is_pro', $is_pro);
 $tpl->assign('passkey_cards', $passkey_cards);
 $tpl->assign('error', $error);
+$tpl->assign('register_csrf', TwoFactorCore::csrf_token('passkey_register'));
+$tpl->assign('remove_csrf', TwoFactorCore::csrf_token('passkey_remove'));
 $tpl->display();

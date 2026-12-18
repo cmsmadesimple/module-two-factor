@@ -9,6 +9,11 @@ if (isset($params['cancel'])) {
 }
 
 $uid = get_userid();
+if (array_intersect(['disable', 'send_verification', 'verify_code', 'resend_code', 'change_phone'], array_keys($params)) && !TwoFactorCore::valid_csrf('setup_sms')) {
+    $this->SetError($this->Lang('error_invalid_csrf'));
+    $this->RedirectToAdminTab('', '', 'user_prefs');
+    return;
+}
 $provider = TwoFactorProviderSMS::get_instance();
 
 function get_friendly_twilio_error($response) {
@@ -155,6 +160,11 @@ if (isset($params['send_verification'])) {
 
 // Handle disable
 if (isset($params['disable'])) {
+    if (TwoFactorUserMeta::get_primary_provider($uid) === 'TwoFactorProviderSMS') {
+        $this->SetError($this->Lang('change_primary_first'));
+        $this->RedirectToAdminTab('', '', 'user_prefs');
+        return;
+    }
     TwoFactorCore::disable_provider_for_user($uid, 'TwoFactorProviderSMS');
     TwoFactorUserMeta::delete($uid, 'sms_phone');
     TwoFactorUserMeta::delete($uid, 'sms_phone_pending');
@@ -178,4 +188,5 @@ $tpl->assign('is_enabled', $is_enabled);
 $tpl->assign('pending_phone', $pending_phone);
 $tpl->assign('twilio_configured', $twilio_configured);
 $tpl->assign('message', $message ?? '');
+$tpl->assign('twofactor_csrf', TwoFactorCore::csrf_token('setup_sms'));
 $tpl->display();

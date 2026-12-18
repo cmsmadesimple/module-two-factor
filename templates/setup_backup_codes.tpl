@@ -19,6 +19,7 @@
   </div>
   
   {form_start action='setup_backup_codes'}
+    <input type="hidden" name="twofactor_csrf" value="{$twofactor_csrf}" />
     <div class="pageoverflow">
       <p class="pageinput">
         <input type="submit" name="{$actionid}cancel" value="{$mod->Lang('back')}" />
@@ -36,6 +37,7 @@
   </div>
   
   {form_start action='setup_backup_codes'}
+    <input type="hidden" name="twofactor_csrf" value="{$twofactor_csrf}" />
     <div class="pageoverflow">
       <p class="pageinput">
         <input type="submit" name="{$actionid}generate" value="{$mod->Lang('regenerate_codes')}" 
@@ -53,6 +55,7 @@
   </div>
   
   {form_start action='setup_backup_codes'}
+    <input type="hidden" name="twofactor_csrf" value="{$twofactor_csrf}" />
     <div class="pageoverflow">
       <p class="pageinput">
         <input type="submit" name="{$actionid}generate" value="{$mod->Lang('generate_codes')}" />

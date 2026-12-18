@@ -72,6 +72,7 @@
         var url = (source === 'pro') ? proAjaxUrl : freeAjaxUrl;
         var data = {};
         data[actionId + 'op'] = 'remove';
+        if (source !== 'pro') data.twofactor_csrf = '{/literal}{$remove_csrf}{literal}';
         if (source === 'pro') data[actionId + 'key_id'] = id;
 
         $link.text('{/literal}{$mod->Lang('passkey_removing')}{literal}');
@@ -292,7 +293,7 @@
 
             setRegStatus('{/literal}{$mod->Lang('passkey_reg_saving')}{literal}');
 
-            var saveData = {};
+            var saveData = {twofactor_csrf: '{/literal}{$register_csrf}{literal}'};
             saveData[actionId + 'op'] = 'register';
             saveData[actionId + 'webauthn_response'] = response;
 
