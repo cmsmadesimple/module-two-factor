@@ -23,7 +23,7 @@
 					</header>
 					<p>Enter one of your backup codes.</p>
 					{form_start module="TwoFactor" action="default" url=$form_action}
-						{xt_form_csrf}
+						<input type="hidden" name="twofactor_csrf" value="{$twofactor_csrf}" />
 						<fieldset>
 							<label for="authcode">Backup Code</label>
 							<input id="authcode" class="focus" placeholder="xxxxxxxx" name="{$actionid}authcode" type="text" size="15" value="" autocomplete="off" autofocus{if isset($locked_seconds) && $locked_seconds !== false} disabled{/if} />

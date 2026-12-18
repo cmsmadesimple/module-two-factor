@@ -22,7 +22,7 @@
 						<h1>{$mod->Lang('totp_verification_title')}</h1>
 					</header>
 					{form_start action='default' module='TwoFactor' url=$form_action}
-						{xt_form_csrf}
+						<input type="hidden" name="twofactor_csrf" value="{$twofactor_csrf}" />
 						<fieldset>
 							<label for="authcode">{$mod->Lang('verification_code_label')}</label>
 							<input id="authcode" class="focus" placeholder="123 456" name="{$actionid}authcode" type="text" inputmode="numeric" pattern="[0-9 ]*" size="15" value="" autocomplete="off" autofocus{if isset($locked_seconds) && $locked_seconds !== false} disabled{/if} />

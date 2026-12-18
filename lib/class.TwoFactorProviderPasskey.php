@@ -2,8 +2,8 @@
 # See LICENSE for full license information.
 if (!defined('CMS_VERSION')) exit;
 
-require_once __DIR__ . '/WebAuthn/WebAuthn.php';
-require_once __DIR__ . '/WebAuthn/CborDecoder.php';
+require_once cms_join_path(__DIR__, 'WebAuthn', 'WebAuthn.php');
+require_once cms_join_path(__DIR__, 'WebAuthn', 'CborDecoder.php');
 
 use TwoFactor\WebAuthn\WebAuthn;
 

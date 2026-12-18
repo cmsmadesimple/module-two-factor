@@ -21,7 +21,6 @@ class TwoFactor extends CMSModule
     public function GetAuthor() { return 'Magal Hezi, Pixel Solutions'; }
     public function GetAuthorEmail() { return 'info@pixelsolutions.biz'; }
     public function GetAdminSection() { return 'siteadmin'; }
-    public function GetDependencies() { return ['CMSMSExt' => '1.5.2']; }
 
     public function __construct()
     {

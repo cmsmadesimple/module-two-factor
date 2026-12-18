@@ -16,7 +16,7 @@
     <div class="pageoverflow">
       <p class="pageinput">
         <select name="{$actionid}set_primary" id="primary_method">
-          {xt_html_options options=$primary_options selected=$primary_provider}
+          {cms_html_options options=$primary_options selected=$primary_provider}
         </select>
         <input type="submit" value="{$mod->Lang('update')}" class="pagebutton" />
       </p>

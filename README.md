@@ -14,7 +14,6 @@ Two-factor authentication module for CMS Made Simple. Adds 2FA to the admin logi
 
 - CMS Made Simple 2.2.23+
 - PHP 8.1+
-- CMSMSExt module >= 1.5.2
 - HTTPS (required for Passkey/WebAuthn support)
 
 ## Third-Party Services

@@ -1,12 +1,18 @@
 <?php
 # See LICENSE for full license information.
 if( !defined('CMS_VERSION') ) exit;
-$this->SetCurrentTab('smssettings');
+$this->SetCurrentTab('sms');
 
 if (!$this->CheckPermission(TwoFactor::MANAGE_SMS_PERM)) return;
 
+$sms_actions = ['submit_credits', 'remove_credits', 'submit_twilio', 'remove_twilio'];
+if (array_intersect($sms_actions, array_keys($params)) && !TwoFactorCore::valid_csrf('sms_settings')) {
+    $this->SetError($this->Lang('error_invalid_csrf'));
+    $this->RedirectToAdminTab();
+    return;
+}
+
 if (isset($params['submit_credits'])) {
-    if (!\xt_utils::valid_form_csrf()) { $this->SetError($this->Lang('error_invalid_csrf')); $this->RedirectToAdminTab(); return; }
     $product_key = trim($params['product_key']);
     
     if (empty($product_key)) {
@@ -37,7 +43,6 @@ if (isset($params['submit_credits'])) {
 }
 
 if (isset($params['remove_credits'])) {
-    if (!\xt_utils::valid_form_csrf()) { $this->SetError($this->Lang('error_invalid_csrf')); $this->RedirectToAdminTab(); return; }
     $this->SetPreference('twofactor_sms_product_key', '');
     $this->SetPreference('twofactor_smscredit_enabled', '0');
     $twilio_configured = $this->GetPreference('twofactor_twilio_enabled', false);
@@ -51,7 +56,6 @@ if (isset($params['remove_credits'])) {
 }
 
 if (isset($params['remove_twilio'])) {
-    if (!\xt_utils::valid_form_csrf()) { $this->SetError($this->Lang('error_invalid_csrf')); $this->RedirectToAdminTab(); return; }
     $this->SetPreference('twofactor_twilio_api_key', '');
     $this->SetPreference('twofactor_twilio_api_secret', '');
     $this->SetPreference('twofactor_twilio_service_sid', '');
@@ -67,7 +71,6 @@ if (isset($params['remove_twilio'])) {
 }
 
 if (isset($params['submit_twilio'])) {
-    if (!\xt_utils::valid_form_csrf()) { $this->SetError($this->Lang('error_invalid_csrf')); $this->RedirectToAdminTab(); return; }
     $api_key = trim($params['api_key']);
     $api_secret = trim($params['api_secret']);
     $service_sid = trim($params['service_sid']);
@@ -115,6 +118,8 @@ $api_secret = $this->GetPreference('twofactor_twilio_api_secret', '');
 $service_sid = $this->GetPreference('twofactor_twilio_service_sid', '');
 
 $tpl = $smarty->CreateTemplate($this->GetTemplateResource('smssettings.tpl'), null, null, $smarty);
+$tpl->assign('show_sms_heading', !$show_tabs);
+$tpl->assign('twofactor_csrf', TwoFactorCore::csrf_token('sms_settings'));
 $tpl->assign('product_key', $product_key);
 $tpl->assign('sms_available', $sms_available);
 $tpl->assign('twilio_enabled', $twilio_enabled);

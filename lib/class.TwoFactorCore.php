@@ -135,12 +135,35 @@ class TwoFactorCore
         return TwoFactorUserMeta::set_primary_provider($user_id, $provider_key);
     }
 
+    // Keep a bounded set of single-use tokens so parallel tabs remain usable.
+    public static function csrf_token(string $scope): string
+    {
+        $token = bin2hex(random_bytes(32));
+        $tokens = $_SESSION['twofactor_csrf'][$scope] ?? [];
+        $tokens[] = $token;
+        $_SESSION['twofactor_csrf'][$scope] = array_slice($tokens, -16);
+        return $token;
+    }
+
+    public static function valid_csrf(string $scope): bool
+    {
+        $token = $_POST['twofactor_csrf'] ?? null;
+        if (!is_string($token) || strlen($token) !== 64) return false;
+
+        foreach ($_SESSION['twofactor_csrf'][$scope] ?? [] as $index => $expected) {
+            if (hash_equals($expected, $token)) {
+                unset($_SESSION['twofactor_csrf'][$scope][$index]);
+                return true;
+            }
+        }
+        return false;
+    }
+
     public static function get_template($params, $key, $typename)
     {
-        if($key)
-        {
-        $tpl = \xt_param::get_string($params, $key);
-        if($tpl) { return $tpl; }
+        if ($key && is_string($params[$key] ?? null)) {
+            $tpl = trim(strip_tags($params[$key]));
+            if ($tpl !== '') return $tpl;
         }
         
         $tpl = \CmsLayoutTemplate::load_dflt_by_type($typename);

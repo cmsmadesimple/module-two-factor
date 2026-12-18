@@ -215,7 +215,7 @@ $lang['permission_denied'] = 'Permission denied. You do not have access to this 
 // SMS Settings
 $lang['sms_settings'] = 'SMS Settings';
 $lang['sms_credits_option'] = 'Option 1: SMS Credits from Pixel Solutions';
-$lang['sms_credits_description'] = 'Use an existing product key for managed SMS delivery.';
+$lang['sms_credits_description'] = 'Don\'t have Twilio? Purchase prepaid SMS credits:';
 $lang['product_key'] = 'Product Key';
 $lang['product_key_help'] = 'Enter your SMS credits product key.';
 $lang['save_product_key'] = 'Save Product Key';

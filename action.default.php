@@ -166,7 +166,7 @@ if (TwoFactor::IsProActive()) {
 
 if (isset($params['submit']) && $locked_seconds === false) {
     // Validate CSRF token
-    if (!\xt_utils::valid_form_csrf()) {
+    if (!TwoFactorCore::valid_csrf('verify')) {
         $error = 'Invalid form submission';
     }
         
@@ -267,6 +267,7 @@ if (strpos($provider_class, 'TOTP') !== false) {
 $smarty = cmsms()->GetSmarty();
 $tpl = $smarty->CreateTemplate($this->GetTemplateResource($template), null, null, $smarty);
 $tpl->assign('mod', $this);
+$tpl->assign('twofactor_csrf', TwoFactorCore::csrf_token('verify'));
 $tpl->assign('mod_url', $this->GetModuleURLPath());
 $tpl->assign('actionid', $id);
 $tpl->assign('config', $config);

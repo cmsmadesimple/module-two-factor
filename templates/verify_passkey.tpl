@@ -30,7 +30,7 @@
 					</header>
 
 					{form_start action='default' module='TwoFactor' url=$form_action}
-						{xt_form_csrf}
+						<input type="hidden" name="twofactor_csrf" value="{$twofactor_csrf}" />
 						<fieldset>
 							<input type="hidden" name="{$actionid}webauthn_response" id="webauthn_response" value="" />
 							<div id="passkey-prompt">

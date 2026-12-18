@@ -8,23 +8,34 @@ $provider = TwoFactorProviderPasskey::get_instance();
 
 $op = $params['op'] ?? '';
 
+$send_json = static function ($data): never {
+    while (ob_get_level() && ob_end_clean()) {}
+    header('Content-Type: application/json; charset=UTF-8');
+    header('Cache-Control: no-store');
+    $json = json_encode($data, JSON_INVALID_UTF8_SUBSTITUTE);
+    if ($json === false) {
+        http_response_code(500);
+        $json = '{"success":false,"error":"JSON encoding failed"}';
+    }
+    echo $json;
+    exit;
+};
+
 switch ($op) {
     case 'get_reg_options':
         $username = get_username($uid);
         $options = $provider->get_registration_options($uid, $username);
-        \xt_utils::send_ajax_and_exit($options);
-        break;
+        $send_json($options);
 
     case 'register':
         try {
             $response = $params['webauthn_response'] ?? '';
             $provider->process_registration($uid, $response);
             TwoFactorCore::enable_provider_for_user($uid, 'TwoFactorProviderPasskey');
-            \xt_utils::send_ajax_and_exit(['success' => true]);
+            $send_json(['success' => true]);
         } catch (\Exception $e) {
-            \xt_utils::send_ajax_and_exit(['success' => false, 'error' => $e->getMessage()]);
+            $send_json(['success' => false, 'error' => $e->getMessage()]);
         }
-        break;
 
     case 'remove':
         try {
@@ -37,13 +48,11 @@ switch ($op) {
             if (!$has_keys) {
                 TwoFactorCore::disable_provider_for_user($uid, 'TwoFactorProviderPasskey');
             }
-            \xt_utils::send_ajax_and_exit(['success' => true]);
+            $send_json(['success' => true]);
         } catch (\Exception $e) {
-            \xt_utils::send_ajax_and_exit(['success' => false, 'error' => $e->getMessage()]);
+            $send_json(['success' => false, 'error' => $e->getMessage()]);
         }
-        break;
 
     default:
-        \xt_utils::send_ajax_and_exit(['success' => false, 'error' => 'Invalid operation']);
-        break;
+        $send_json(['success' => false, 'error' => 'Invalid operation']);
 }
