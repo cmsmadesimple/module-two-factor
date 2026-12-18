@@ -70,10 +70,10 @@ class TwoFactorProviderTOTP extends TwoFactorProvider
         return $tfa->createSecret();
     }
 
-    public function get_qr_code_url($username, $secret)
+    public function get_enrollment_uri($username, $secret)
     {
         $sitename = get_site_preference('sitename', 'My Website');
         $tfa = new \RobThree\Auth\TwoFactorAuth($sitename);
-        return $tfa->getQRCodeImageAsDataUri($username, $secret);
+        return $tfa->getQRText($username, $secret);
     }
 }

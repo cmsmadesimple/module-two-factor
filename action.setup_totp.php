@@ -3,21 +3,31 @@
 if (!defined('CMS_VERSION')) exit;
 if (!$this->CheckPermission(TwoFactor::USE_PERM)) return;
 
+header('Cache-Control: no-store');
+$uid = get_userid();
 if (isset($params['cancel'])) {
+    unset($_SESSION['twofactor_enrollment'][$uid]);
     $this->RedirectToAdminTab('','','user_prefs');
     return;
 }
 
-$uid = get_userid();
 $provider = TwoFactorProviderTOTP::get_instance();
 
+$is_configured = (bool)$provider->get_user_totp_key($uid);
+if ((isset($params['verify']) || isset($params['reset'])) && !TwoFactorCore::valid_csrf('setup_totp')) {
+    $this->SetError($this->Lang('error_invalid_csrf'));
+    $this->RedirectToAdminTab('', '', 'user_prefs');
+    return;
+}
+
 // Handle verification
-if (isset($params['verify'])) {
-    $key = $params['totp_key'] ?? '';
+if (!$is_configured && isset($params['verify'])) {
+    $key = $_SESSION['twofactor_enrollment'][$uid] ?? '';
     $code = preg_replace('/\s+/', '', $params['authcode'] ?? '');
     
     $tfa = new \RobThree\Auth\TwoFactorAuth();
-    if ($tfa->verifyCode($key, $code, 2)) {
+    if ($key !== '' && $tfa->verifyCode($key, $code, 2)) {
+        unset($_SESSION['twofactor_enrollment'][$uid]);
         $provider->set_user_totp_key($uid, $key);
         TwoFactorCore::enable_provider_for_user($uid, 'TwoFactorProviderTOTP');
         
@@ -30,7 +40,8 @@ if (isset($params['verify'])) {
 }
 
 // Handle reset
-if (isset($params['reset'])) {
+if ($is_configured && isset($params['reset'])) {
+    unset($_SESSION['twofactor_enrollment'][$uid]);
     $provider->delete_user_totp_key($uid);
     TwoFactorCore::disable_provider_for_user($uid, 'TwoFactorProviderTOTP');
     $this->SetMessage($this->Lang('totp_reset'));
@@ -38,19 +49,14 @@ if (isset($params['reset'])) {
     return;
 }
 
-$key = $provider->get_user_totp_key($uid);
-$is_configured = !empty($key);
-
-if (!$is_configured) {
-    $key = $provider->generate_key();
-}
-
-$username = get_username($uid);
-$qr_code = $provider->get_qr_code_url($username, $key);
-
 $tpl = $smarty->CreateTemplate($this->GetTemplateResource('setup_totp.tpl'), null, null, $smarty);
-$tpl->assign('secret', $key);
-$tpl->assign('qr_code', $qr_code);
+$tpl->assign('twofactor_csrf', TwoFactorCore::csrf_token('setup_totp'));
+if (!$is_configured) {
+    $key = $_SESSION['twofactor_enrollment'][$uid] ??= $provider->generate_key();
+    $tpl->assign('secret', $key);
+    $tpl->assign('enrollment_uri', $provider->get_enrollment_uri(get_username($uid), $key));
+    $tpl->assign('module_url', $this->GetModuleURLPath());
+}
 $tpl->assign('is_configured', $is_configured);
 $tpl->assign('error', $error ?? '');
 $tpl->display();

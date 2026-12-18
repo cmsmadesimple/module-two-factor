@@ -16,6 +16,7 @@
   </div>
   
   {form_start action='setup_totp'}
+    <input type="hidden" name="twofactor_csrf" value="{$twofactor_csrf}" />
     <div class="pageoverflow">
       <p class="pageinput">
         <input type="submit" name="{$actionid}reset" value="{$mod->Lang('reset_totp')}" 
@@ -28,7 +29,8 @@
   <div class="pageoverflow">
     <p class="pagetext">{$mod->Lang('scan_qr')}</p>
     <p class="pageinput">
-      <img src="{$qr_code}" alt="QR Code" />
+      <img id="twofactor-enrollment-qr" data-enrollment="{$enrollment_uri|escape:'html'}" alt="QR Code" hidden />
+      <script type="module" src="{$module_url|escape:'html'}/assets/twofactor_enroll.js"></script>
     </p>
   </div>
   
@@ -40,7 +42,7 @@
   </div>
   
   {form_start action='setup_totp'}
-    <input type="hidden" name="{$actionid}totp_key" value="{$secret}" />
+    <input type="hidden" name="twofactor_csrf" value="{$twofactor_csrf}" />
     
     <div class="pageoverflow">
       <p class="pagetext">{$mod->Lang('enter_code_verify')}:</p>

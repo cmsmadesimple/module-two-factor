@@ -16,6 +16,13 @@ Two-factor authentication module for CMS Made Simple. Adds 2FA to the admin logi
 - PHP 8.1+
 - HTTPS (required for Passkey/WebAuthn support)
 
+## Authenticator enrollment
+
+The admin browser generates the QR image locally with the bundled MIT-licensed
+[qrcode-generator 2.0.4](https://www.npmjs.com/package/qrcode-generator/v/2.0.4).
+The manual setup key remains available if JavaScript is unavailable. Existing
+enrollments are never rendered as QR codes.
+
 ## Third-Party Services
 
 This module connects to external services for specific features. No data is sent unless the feature is explicitly configured and enabled by the site administrator.
