@@ -22,7 +22,7 @@
                             <div style="background-color:#f8f9fa;border:2px dashed #4CAF50;border-radius:8px;padding:20px;text-align:center;margin:0 0 30px;">
                                 <span style="font-size:32px;font-weight:bold;color:#4CAF50;letter-spacing:8px;">{$code}</span>
                             </div>
-                            <p style="margin:0 0 20px;color:#666666;font-size:14px;line-height:1.5;">This code will expire in <strong>10 minutes</strong>.</p>
+                            <p style="margin:0 0 20px;color:#666666;font-size:14px;line-height:1.5;">This code will expire in <strong>5 minutes</strong>.</p>
                             <p style="margin:0;color:#999999;font-size:12px;line-height:1.5;">If you didn't request this code, please ignore this email.</p>
                         </td>
                     </tr>

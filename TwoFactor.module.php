@@ -145,6 +145,11 @@ class TwoFactor extends CMSModule
         $uid = $params['user']->id;
         if (!TwoFactorCore::is_user_using_two_factor($uid)) return;
 
+        // A new password check starts a separate verification challenge.
+        unset($_SESSION['twofactor_email_code'], $_SESSION['twofactor_email_sent'],
+            $_SESSION['twofactor_sms_sent'], $_SESSION['twofactor_override_provider'],
+            $_SESSION['twofactor_webauthn_challenge'], $_SESSION['twofactor_csrf']['verify']);
+
         // Ensure effective user is set (same as auth user if not impersonating)
         if (empty($_SESSION['cms_pending_effective_userid'])) {
             $_SESSION['cms_pending_effective_userid'] = $uid;

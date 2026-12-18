@@ -112,7 +112,7 @@ $lang['verify'] = 'Verify';
 
 $lang['provider_email'] = 'Email Verification';
 $lang['email_subject'] = 'Your verification code';
-$lang['email_body'] = 'Your verification code is: %s\n\nThis code will expire in 10 minutes.';
+$lang['email_body'] = 'Your verification code is: %s\n\nThis code will expire in 5 minutes.';
 $lang['email_no_address'] = 'No email address configured for your account.';
 $lang['email_setup_info'] = 'Verification codes will be sent to: %s';
 $lang['setup_email'] = 'Setup Email Verification';

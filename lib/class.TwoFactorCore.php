@@ -135,6 +135,26 @@ class TwoFactorCore
         return TwoFactorUserMeta::set_primary_provider($user_id, $provider_key);
     }
 
+    // Reserve a slot before checking a code so concurrent sessions share the limit.
+    public static function retry_after($user_id, bool $reserve = false, bool $delivery = false): int
+    {
+        $wait = TwoFactorUserMeta::with_user_lock($user_id, static function () use ($user_id, $reserve, $delivery) {
+            $key = $delivery ? 'tf_delivery' : 'tf_attempts';
+            $now = time();
+            $history = TwoFactorUserMeta::get($user_id, $key) ?? [];
+            $recent = array_values(array_filter($history, static fn($at) => $at > $now - 300));
+            if (count($recent) >= ($delivery ? 3 : 5)) {
+                return $recent[0] + 300 - $now;
+            }
+            if ($reserve) {
+                $recent[] = $now;
+                if (!TwoFactorUserMeta::update($user_id, $key, $recent)) return 300;
+            }
+            return 0;
+        });
+        return $wait === false ? 3 : $wait;
+    }
+
     // Keep a bounded set of single-use tokens so parallel tabs remain usable.
     public static function csrf_token(string $scope): string
     {

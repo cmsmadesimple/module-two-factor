@@ -90,6 +90,11 @@
   <li>Click "Use a backup code" if needed to switch methods</li>
 </ol>
 
+<p>Wait for a fresh authenticator code after setup or a successful sign-in. Each code works once.
+The module allows five verification attempts and three email or SMS sends per account in five minutes.</p>
+<p>Before removing your primary method, select a different verified method or turn off two-factor authentication in your preferences.
+If all methods become unavailable, contact your site administrator for recovery.</p>
+
 <h3>Emergency Bypass</h3>
 <div class="warning" style="padding: 10px; background: #fff3cd; border-left: 4px solid #ffc107; margin: 15px 0;">
   <p><strong>⚠️ For Emergency Use Only</strong></p>

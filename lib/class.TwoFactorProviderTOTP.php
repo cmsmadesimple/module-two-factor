@@ -39,14 +39,18 @@ class TwoFactorProviderTOTP extends TwoFactorProvider
     {
         $code = $this->sanitize_code($params['authcode'] ?? '', 6);
 
-        $key = $this->get_user_totp_key($user_id);
-        
-        if (!$key) return false;
+        if (!$code) return false;
 
-        $tfa = new \RobThree\Auth\TwoFactorAuth();
-        $result = $tfa->verifyCode($key, $code, 2);
-        
-        return $result;
+        return TwoFactorUserMeta::with_user_lock($user_id, function () use ($user_id, $code) {
+            $key = $this->get_user_totp_key($user_id);
+            if (!$key) return false;
+
+            $tfa = new \RobThree\Auth\TwoFactorAuth();
+            $step = 0;
+            if (!$tfa->verifyCode($key, $code, 1, null, $step)) return false;
+            if ($step <= (int)TwoFactorUserMeta::get($user_id, 'totp_last_step')) return false;
+            return (bool)TwoFactorUserMeta::update($user_id, 'totp_last_step', $step);
+        });
     }
 
     public function get_user_totp_key($user_id)

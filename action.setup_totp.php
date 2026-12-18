@@ -26,7 +26,9 @@ if (!$is_configured && isset($params['verify'])) {
     $code = preg_replace('/\s+/', '', $params['authcode'] ?? '');
     
     $tfa = new \RobThree\Auth\TwoFactorAuth();
-    if ($key !== '' && $tfa->verifyCode($key, $code, 2)) {
+    $step = 0;
+    if ($key !== '' && $tfa->verifyCode($key, $code, 1, null, $step)) {
+        TwoFactorUserMeta::update($uid, 'totp_last_step', $step);
         unset($_SESSION['twofactor_enrollment'][$uid]);
         $provider->set_user_totp_key($uid, $key);
         TwoFactorCore::enable_provider_for_user($uid, 'TwoFactorProviderTOTP');

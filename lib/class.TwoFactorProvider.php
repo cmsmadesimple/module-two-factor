@@ -34,7 +34,7 @@ abstract class TwoFactorProvider
     {
         $code = '';
         for ($i = 0; $i < $length; $i++) {
-            $code .= $chars[rand(0, strlen($chars) - 1)];
+            $code .= $chars[random_int(0, strlen($chars) - 1)];
         }
         return $code;
     }
@@ -49,7 +49,7 @@ abstract class TwoFactorProvider
     
     protected function sanitize_code($value, $length = 0)
     {
-        if (empty($value)) return false;
+        if (!is_string($value) || $value === '') return false;
         $code = preg_replace('/\s+/', '', $value);
         if ($length && strlen($code) !== $length) return false;
         return $code;

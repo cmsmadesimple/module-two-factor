@@ -73,9 +73,12 @@
 						</script>
 					{/if}
 					{if !isset($locked_seconds) || $locked_seconds === false}
-						<p class="forgotpw">
-							<a href="{$resend_url}">{$mod->Lang('resend_verification_code')}</a> &nbsp;
-						</p>
+						<div class="forgotpw">
+							{form_start action='default' module='TwoFactor' url=$form_action}
+								<input type="hidden" name="twofactor_csrf" value="{$twofactor_csrf}" />
+								<button type="submit" name="{$actionid}resend" value="1">{$mod->Lang('resend_verification_code')}</button>
+							{form_end}
+						</div>
 					{/if}
 					{include file=$mod->GetTemplateResource('verify_alt_methods.tpl')}
 				</div>

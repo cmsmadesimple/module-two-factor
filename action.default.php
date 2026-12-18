@@ -109,11 +109,11 @@ if (isset($params['provider'])) {
 }
 
 // Handle resend request
-if (isset($params['resend'])) {
+if (isset($params['resend']) && TwoFactorCore::valid_csrf('verify')) {
 
     unset($_SESSION['twofactor_email_sent']);
     unset($_SESSION['twofactor_sms_sent']);
-    $_SESSION['twofactor_message'] = $this->Lang('code_resent');
+    unset($_SESSION['twofactor_email_code']);
     $url = $this->GetVerifyUrl('', ['_' => time()]);
     session_write_close();
     redirect($url);
@@ -165,62 +165,67 @@ if (TwoFactor::IsProActive()) {
     }
 }
 
-if (isset($params['submit']) && $locked_seconds === false) {
-    // Validate CSRF token
-    if (!TwoFactorCore::valid_csrf('verify')) {
-        $error = 'Invalid form submission';
-    }
-        
-    if (!$error) {
-        $result = $provider->validate_authentication($uid, $params);
-    
-if ($result) {
-    // Reset failed attempts on success
-    if (TwoFactor::IsProActive()) {
-        TwoFactorRateLimiter::reset_attempts($uid, $ip_address);
-    }
-    
-    // Trust device if requested
-    if (TwoFactor::IsProActive() && class_exists('TwoFactorTrustedDevice') && isset($params['trust_device']) && $params['trust_device'] == '1') {
-        TwoFactorTrustedDevice::trust_device($uid);
-    }
-    
-    $user = UserOperations::get_instance()->LoadUserByID($uid);
-    if ($user) {
-        $login_ops = CMSMS\LoginOperations::get_instance();
-        $rememberme = $_SESSION['twofactor_rememberme'] ?? 0;
-
-        $key = $login_ops->finalize_authentication($user, $effective_user);
-        unset($_SESSION['cms_pending_auth_userid'], $_SESSION['cms_pending_effective_userid'], $_SESSION['cms_pending_auth_time']);
-        
-        if ($rememberme) {
-            setcookie(CMS_USER_KEY, $key, time() + 2592000);
-        }
-        
-        unset($_SESSION['twofactor_rememberme']);
-        unset($_SESSION['twofactor_email_sent']);
-        unset($_SESSION['twofactor_sms_sent']);
-        unset($_SESSION['twofactor_override_provider']);
-        unset($_SESSION['twofactor_error']);
-        unset($_SESSION['twofactor_webauthn_challenge']);
-        
-        audit($uid, 'Admin Username: ' . $user->username, 'Logged In (2FA)');
-        
-        // Clear any output buffers
-        while (ob_get_level()) {
-            ob_end_clean();
-        }
-        
-        $redirect_url = $config['admin_url'] . '/index.php';
-        header('Location: ' . $redirect_url);
-        exit;
-    }
-} else {
-    $error = $this->Lang('invalid_code');
-    if (TwoFactor::IsProActive()) {
-        TwoFactorRateLimiter::record_failed_attempt($uid, $ip_address);
-    }
+$reserve = isset($params['submit']) && $locked_seconds === false && !$error;
+if ($reserve && !TwoFactorCore::valid_csrf('verify')) {
+    $error = $this->Lang('error_invalid_csrf');
+    $reserve = false;
 }
+$wait = TwoFactorCore::retry_after($uid, $reserve);
+if ($wait > $locked_seconds) {
+    $locked_seconds = $wait;
+    $error = sprintf($this->Lang('account_locked'), ceil($wait / 60));
+}
+
+if ($reserve && $locked_seconds === false) {
+    $result = $provider->validate_authentication($uid, $params);
+    if ($result) {
+        TwoFactorUserMeta::with_user_lock($uid, static fn() => TwoFactorUserMeta::delete($uid, 'tf_attempts'));
+        unset($_SESSION['twofactor_email_code']);
+        // Reset failed attempts on success
+        if (TwoFactor::IsProActive()) {
+            TwoFactorRateLimiter::reset_attempts($uid, $ip_address);
+        }
+
+        // Trust device if requested
+        if (TwoFactor::IsProActive() && class_exists('TwoFactorTrustedDevice') && isset($params['trust_device']) && $params['trust_device'] == '1') {
+            TwoFactorTrustedDevice::trust_device($uid);
+        }
+
+        $user = UserOperations::get_instance()->LoadUserByID($uid);
+        if ($user) {
+            $login_ops = CMSMS\LoginOperations::get_instance();
+            $rememberme = $_SESSION['twofactor_rememberme'] ?? 0;
+
+            $key = $login_ops->finalize_authentication($user, $effective_user);
+            unset($_SESSION['cms_pending_auth_userid'], $_SESSION['cms_pending_effective_userid'], $_SESSION['cms_pending_auth_time']);
+
+            if ($rememberme) {
+                setcookie(CMS_USER_KEY, $key, time() + 2592000);
+            }
+
+            unset($_SESSION['twofactor_rememberme']);
+            unset($_SESSION['twofactor_email_sent']);
+            unset($_SESSION['twofactor_sms_sent']);
+            unset($_SESSION['twofactor_override_provider']);
+            unset($_SESSION['twofactor_error']);
+            unset($_SESSION['twofactor_webauthn_challenge']);
+
+            audit($uid, 'Admin Username: ' . $user->username, 'Logged In (2FA)');
+
+            // Clear any output buffers
+            while (ob_get_level()) {
+                ob_end_clean();
+            }
+
+            $redirect_url = $config['admin_url'] . '/index.php';
+            header('Location: ' . $redirect_url);
+            exit;
+        }
+    } else {
+        $error = $this->Lang('invalid_code');
+        if (TwoFactor::IsProActive()) {
+            TwoFactorRateLimiter::record_failed_attempt($uid, $ip_address);
+        }
     }
 }
 
@@ -238,8 +243,8 @@ if (strpos($provider_class, 'TOTP') !== false) {
 } elseif (strpos($provider_class, 'Email') !== false) {
     $template = 'verify_email.tpl';
     // Send email code if not already sent
-    if (!isset($_SESSION['twofactor_email_sent'])) {
-        if ($provider->generate_and_send_code($uid)) {
+    if ($locked_seconds === false && !isset($_SESSION['twofactor_email_sent'])) {
+        if (!TwoFactorCore::retry_after($uid, true, true) && $provider->generate_and_send_code($uid)) {
             $_SESSION['twofactor_email_sent'] = true;
         } else {
             $error = $this->Lang('code_send_failed');
@@ -248,8 +253,8 @@ if (strpos($provider_class, 'TOTP') !== false) {
 } elseif (strpos($provider_class, 'SMS') !== false) {
     $template = 'verify_sms.tpl';
     // Send SMS code if not already sent
-    if (!isset($_SESSION['twofactor_sms_sent'])) {
-        if ($provider->generate_and_send_code($uid)) {
+    if ($locked_seconds === false && !isset($_SESSION['twofactor_sms_sent'])) {
+        if (!TwoFactorCore::retry_after($uid, true, true) && $provider->generate_and_send_code($uid)) {
             $_SESSION['twofactor_sms_sent'] = true;
         } else {
             $error = $this->Lang('code_send_failed');
@@ -317,7 +322,6 @@ $tpl->assign('alt_methods', $alt_methods);
 // Pre-built, url_rewriting-aware navigation URLs for the verify templates.
 // (Templates must not hardcode /twofactor/verify paths, which only resolve
 // when mod_rewrite pretty URLs are enabled.)
-$tpl->assign('resend_url',  $this->GetVerifyUrl('resend', ['_' => time()]));
 $tpl->assign('backup_url',  $this->GetVerifyUrl('backup-codes', ['_' => time()]));
 $tpl->assign('primary_url', $this->GetVerifyUrl('primary', ['_' => time()]));
 // Explicit frontend POST target for the verify form. {form_start} guesses the
