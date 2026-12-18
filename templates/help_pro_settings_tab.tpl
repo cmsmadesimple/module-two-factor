@@ -117,8 +117,8 @@
 
 <p>Available template variables:</p>
 <ul>
-  <li><code>{$username}</code> - The username</li>
-  <li><code>{$ip_address}</code> - IP address of the attempt</li>
-  <li><code>{$timestamp}</code> - Time of the event</li>
-  <li><code>{$failed_attempts}</code> - Number of failed attempts</li>
+  <li><code>{literal}{$username}{/literal}</code> - The username</li>
+  <li><code>{literal}{$ip_address}{/literal}</code> - IP address of the attempt</li>
+  <li><code>{literal}{$timestamp}{/literal}</code> - Time of the event</li>
+  <li><code>{literal}{$failed_attempts}{/literal}</code> - Number of failed attempts</li>
 </ul>
