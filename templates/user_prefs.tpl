@@ -1,9 +1,4 @@
-<div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:0px;">
-  <h3 style="margin:0;">{$mod->Lang('two_factor_settings')}</h3>
-  <a href="https://pixelsolutions.biz" target="_blank" rel="noopener noreferrer">
-    <img src="https://pixelsolution.s3.eu-south-1.amazonaws.com/logos/LOGO_3_COLOR_300.png" alt="Pixel Solutions" style="height:40px;" />
-  </a>
-</div>
+<h3>{$mod->Lang('two_factor_settings')}</h3>
 
 {if $enforce_2fa && !$user_has_2fa} 
     <div class="warning" style="margin: 20px 0; padding: 15px; background: #fff3cd; border: 1px solid #ffc107;">

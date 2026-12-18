@@ -3,9 +3,8 @@
 <h4>1. Configure SMS Settings (Optional)</h4>
 <p>Go to <strong>TwoFactor Settings > SMS Settings</strong> tab:</p>
 
-<p><strong>Option A: SMS Credits from Pixel Solutions</strong></p>
+<p><strong>Option A: Managed SMS credits</strong></p>
 <ol>
-  <li>Purchase SMS credits from <a href="https://pixelsolutions.biz/en/plugins/twofactor/" target="_blank">pixelsolutions.biz</a></li>
   <li>Enter your product key</li>
   <li>Click "Save Product Key"</li>
 </ol>

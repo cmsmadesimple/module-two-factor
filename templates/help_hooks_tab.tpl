@@ -53,7 +53,7 @@
     <li><strong>Browser support:</strong> All modern browsers support WebAuthn (Chrome, Firefox, Safari, Edge)</li>
     <li><strong>Relying Party ID:</strong> Automatically set to your site's domain from <code>root_url</code> in config</li>
     <li><strong>Attestation:</strong> Set to "none" (no attestation verification) for maximum compatibility</li>
-    <li><strong>Free tier:</strong> Platform authenticators only, single credential per user (stored in usermeta)</li>
-    <li><strong>Pro tier:</strong> All authenticator types, multiple credentials per user (stored in dedicated DB table)</li>
+    <li><strong>TwoFactor:</strong> Platform authenticators only, single credential per user (stored in usermeta)</li>
+    <li><strong>TwoFactor Pro:</strong> All authenticator types, multiple credentials per user (stored in dedicated DB table)</li>
     <li>Authentication tries the base credential first, then all Pro credentials</li>
 </ul>

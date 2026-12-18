@@ -1,7 +1,7 @@
 <?php
 # See LICENSE for full license information.
 $lang['friendlyname'] = 'Two Factor';
-$lang['admindescription'] = 'Secure CMS Made Simple login with Two Factor Authentication (2FA) - by Pixel Solutions';
+$lang['admindescription'] = 'Secure CMS Made Simple login with Two Factor Authentication (2FA)';
 $lang['param_user'] = 'User parameter for frontend integration';
 $lang['ask_uninstall'] = 'Are you sure you want to uninstall the Two Factor module? All settings will be lost.';
 
@@ -25,10 +25,8 @@ $lang['disabled'] = 'Disabled';
 $lang['verified'] = 'Verified';
 $lang['configure'] = 'Configure';
 $lang['tab_settings'] = 'Settings';
-$lang['tab_premium'] = 'Premium';
 $lang['tab_smscredit'] = 'SMS Settings';
 $lang['settings_info'] = 'General module settings.';
-$lang['premium_info'] = 'Premium features coming soon.';
 $lang['smscredit_info'] = 'SMS credit management coming soon.';
 $lang['sms_credits_saved'] = 'SMS credits license saved and validated successfully.';
 $lang['error_empty_license'] = 'License key cannot be empty.';
@@ -138,7 +136,6 @@ $lang['generate_codes'] = 'Generate Backup Codes';
 // Premium Tab
 $lang['premium_title'] = 'TwoFactor Pro';
 $lang['activate_your_license'] = 'Activate Your License';
-$lang['premium_description'] = 'Unlock advanced security controls, enforced 2FA for all users, intelligent rate limiting, trusted devices, and priority support, giving you complete protection and administrative oversight for your CMS Made Simple site.';
 $lang['license_key'] = 'License Key';
 $lang['verify_license'] = 'Validate License';
 $lang['license_key_required'] = 'Please enter a license key.';
@@ -155,7 +152,6 @@ $lang['pro_feature_user_management'] = 'User Management Dashboard';
 $lang['pro_feature_enforce_2fa'] = 'Enforce 2FA for All Admin Users';
 $lang['pro_feature_audit_logs'] = 'Advanced Audit Logs with Export';
 $lang['pro_feature_email_notifications'] = 'Email Notifications for Suspicious Activity';
-$lang['get_pro_license'] = 'Get Pro License';
 
 // Rate Limiting Settings
 $lang['rate_limiting_enabled'] = 'Enable Rate Limiting';
@@ -184,7 +180,6 @@ $lang['tab_pro_settings'] = 'Settings';
 $lang['tab_sms'] = 'SMS Settings';
 $lang['tab_verify_logs'] = 'Verify Logs';
 $lang['tab_license'] = 'Pro License';
-$lang['tab_upgrade'] = 'Upgrade to Pro';
 $lang['tab_debug'] = 'Debug';
 $lang['pro_active_beta'] = 'TwoFactor Pro Active';
 $lang['pro_features_enabled'] = 'Premium features enabled.';
@@ -219,12 +214,11 @@ $lang['permission_denied'] = 'Permission denied. You do not have access to this 
 
 // SMS Settings
 $lang['sms_settings'] = 'SMS Settings';
-$lang['sms_credits_option'] = 'Option 1: SMS Credits from Pixel Solutions';
-$lang['sms_credits_description'] = 'Purchase SMS credits from our store and use them across all your sites. Simple, no API configuration needed.';
+$lang['sms_credits_option'] = 'Option 1: SMS credits';
+$lang['sms_credits_description'] = 'Use an existing product key for managed SMS delivery.';
 $lang['product_key'] = 'Product Key';
-$lang['product_key_help'] = 'Enter the product key you received after purchasing SMS credits';
+$lang['product_key_help'] = 'Enter your SMS credits product key.';
 $lang['save_product_key'] = 'Save Product Key';
-$lang['purchase_credits'] = 'Purchase SMS Credits';
 $lang['sms_credits_saved'] = 'SMS credits product key saved successfully.';
 $lang['twilio_api_option'] = 'Option 2: Use Your Own Twilio Account';
 $lang['twilio_api_description'] = 'Configure your own Twilio API credentials to send SMS messages directly from your account.';

@@ -33,9 +33,6 @@ if ($this->CheckPermission(TwoFactor::MANAGE_SMS_PERM)) {
 if ($is_pro_installed) {
     echo $this->SetTabHeader('license', $this->Lang('tab_license'));
 }
-if (!$is_pro_active && !$is_pro_installed && $this->CheckPermission(TwoFactor::MANAGE_PERM)) {
-    echo $this->SetTabHeader('upgrade', $this->Lang('tab_upgrade'));
-}
 $config = cms_config::get_instance();
 if ($this->CheckPermission(TwoFactor::MANAGE_PERM) && isset($config['twofactor_debug_mode'] ) && $config['twofactor_debug_mode']  == '1') {
     echo $this->SetTabHeader('debug', $this->Lang('tab_debug'));
@@ -77,11 +74,6 @@ if ($is_pro_installed && $pro) {
     echo $this->EndTab();
 }
 
-if (!$is_pro_active && !$is_pro_installed && $this->CheckPermission(TwoFactor::MANAGE_PERM)) {
-    echo $this->StartTab('upgrade', $params);
-    include(__DIR__ . '/function.admin_upgrade.php');
-    echo $this->EndTab();
-}
 
 if ($this->CheckPermission(TwoFactor::MANAGE_PERM) && isset($config['twofactor_debug_mode'] ) && $config['twofactor_debug_mode']  == '1') {
     echo $this->StartTab('debug', $params);

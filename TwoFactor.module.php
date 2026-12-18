@@ -7,7 +7,6 @@ class TwoFactor extends CMSModule
     const USE_PERM = 'use_twofactor';
     const MANAGE_SMS_PERM = 'manage_twofactor_sms';
     const MANAGE_PRO_PERM = 'manage_twofactor_pro';
-    const PRODUCT_URL = 'https://pixelsolutions.biz/plugins/twofactor/';
 
     public function GetName() { return 'TwoFactor'; }
     public function GetVersion() { return '4.0.0'; }
@@ -19,7 +18,7 @@ class TwoFactor extends CMSModule
     public function VisibleToAdminUser() {
         return $this->CheckPermission(self::MANAGE_PERM) || $this->CheckPermission(self::USE_PERM);
     }
-    public function GetAuthor() { return 'Pixel Solutions'; }
+    public function GetAuthor() { return 'Magal Hezi, Pixel Solutions'; }
     public function GetAuthorEmail() { return 'info@pixelsolutions.biz'; }
     public function GetAdminSection() { return 'siteadmin'; }
     public function GetDependencies() { return ['CMSMSExt' => '1.5.2']; }

@@ -21,7 +21,7 @@ Two-factor authentication module for CMS Made Simple. Adds 2FA to the admin logi
 
 This module connects to external services for specific features. No data is sent unless the feature is explicitly configured and enabled by the site administrator.
 
-### Pixel Solutions License API
+### Managed SMS credits
 
 - **Purpose:** Validates SMS credit license keys and checks remaining credits.
 - **Data sent:** License key, site domain.
@@ -39,6 +39,12 @@ This module connects to external services for specific features. No data is sent
 - **Terms of Service:** https://www.twilio.com/legal/tos
 - **Privacy Policy:** https://www.twilio.com/legal/privacy
 
+## Credits
+
+Developed by Magal Hezi, Pixel Solutions. Contributed to the CMS Made Simple Foundation project.
+
+[info@pixelsolutions.biz](mailto:info@pixelsolutions.biz) | [pixelsolutions.biz](https://pixelsolutions.biz)
+
 ## License
 
-See doc/LICENSE for full license information.
+[MIT License](doc/LICENSE)

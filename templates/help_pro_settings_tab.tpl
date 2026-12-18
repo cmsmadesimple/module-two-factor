@@ -1,6 +1,6 @@
 <h3>TwoFactor Pro Settings</h3>
 
-<p>TwoFactor Pro extends the free version with enterprise-grade security features.</p>
+<p>These settings apply when the optional TwoFactor Pro module is installed.</p>
 
 <h3>License Activation</h3>
 <ol>
