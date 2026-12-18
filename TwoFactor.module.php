@@ -141,7 +141,7 @@ class TwoFactor extends CMSModule
 
         $config = cms_utils::get_config();
         $uid = $params['user']->id;
-        unset($_SESSION['twofactor_settings_auth'], $_SESSION['twofactor_enrollment'],
+        unset($_SESSION['twofactor_sms_pending'], $_SESSION['twofactor_settings_auth'], $_SESSION['twofactor_enrollment'],
             $_SESSION['twofactor_webauthn_reg_challenge'], $_SESSION['twofactor_csrf']);
         if (($config['twofactor_bypass'] ?? false) == 1 || !TwoFactorCore::is_user_using_two_factor($uid)) {
             TwoFactorCore::confirm_settings_access($uid);

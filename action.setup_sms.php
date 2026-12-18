@@ -7,14 +7,16 @@ if (!TwoFactorCore::can_manage_methods(get_userid(false))) {
     return;
 }
 
+$uid = get_userid();
 if (isset($params['cancel'])) {
+    unset($_SESSION['twofactor_sms_pending'][$uid]['setup_sms']);
     $this->RedirectToAdminTab('','','user_prefs');
     return;
 }
 
-$uid = get_userid();
-if (array_intersect(['disable', 'send_verification', 'verify_code', 'resend_code', 'change_phone'], array_keys($params)) && !TwoFactorCore::valid_csrf('setup_sms')) {
-    $this->SetError($this->Lang('error_invalid_csrf'));
+$setup_error = TwoFactorProviderSMS::check_setup_request($uid, 'setup_sms', $params);
+if ($setup_error !== null) {
+    $this->SetError($setup_error);
     $this->RedirectToAdminTab('', '', 'user_prefs');
     return;
 }
@@ -36,7 +38,7 @@ function get_friendly_twilio_error($response) {
 
 // Handle resend code
 if (isset($params['resend_code'])) {
-    $pending = TwoFactorUserMeta::get($uid, 'sms_phone_pending');
+    $pending = $_SESSION['twofactor_sms_pending'][$uid]['setup_sms'] ?? null;
     if ($pending) {
         $api_key_sid = $this->GetPreference('twofactor_twilio_api_key');
         $api_secret = $this->GetPreference('twofactor_twilio_api_secret');
@@ -51,6 +53,7 @@ if (isset($params['resend_code'])) {
             ];
             
             $ch = curl_init($url);
+            curl_setopt($ch, CURLOPT_TIMEOUT, 10);
             curl_setopt($ch, CURLOPT_POST, true);
             curl_setopt($ch, CURLOPT_POSTFIELDS, http_build_query($data));
             curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
@@ -67,7 +70,7 @@ if (isset($params['resend_code'])) {
             } else {
                 $error_message = get_friendly_twilio_error($response);
                 $message = ['class' => 'pageerrorcontainer', 'text' => $error_message];
-                audit($uid, $this->GetName(), 'SMS resend verification failed: ' . $error_message);
+                audit($uid, $this->GetName(), 'SMS resend verification failed');
             }
         }
     }
@@ -75,13 +78,13 @@ if (isset($params['resend_code'])) {
 
 // Handle change phone
 if (isset($params['change_phone'])) {
-    TwoFactorUserMeta::delete($uid, 'sms_phone_pending');
+    unset($_SESSION['twofactor_sms_pending'][$uid]['setup_sms']);
 }
 
 // Handle verify code
 if (isset($params['verify_code'])) {
     $code = trim($params['code'] ?? '');
-    $pending = TwoFactorUserMeta::get($uid, 'sms_phone_pending');
+    $pending = $_SESSION['twofactor_sms_pending'][$uid]['setup_sms'] ?? null;
     
     if ($code && $pending) {
         $api_key_sid = $this->GetPreference('twofactor_twilio_api_key');
@@ -96,6 +99,7 @@ if (isset($params['verify_code'])) {
         ];
         
         $ch = curl_init($url);
+        curl_setopt($ch, CURLOPT_TIMEOUT, 10);
         curl_setopt($ch, CURLOPT_POST, true);
         curl_setopt($ch, CURLOPT_POSTFIELDS, http_build_query($data));
         curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
@@ -109,7 +113,7 @@ if (isset($params['verify_code'])) {
         
         if ($http_code >= 200 && $http_code < 300 && $response['status'] === 'approved') {
             TwoFactorUserMeta::update($uid, 'sms_phone', $pending);
-            TwoFactorUserMeta::delete($uid, 'sms_phone_pending');
+            unset($_SESSION['twofactor_sms_pending'][$uid]['setup_sms']);
             TwoFactorCore::enable_provider_for_user($uid, 'TwoFactorProviderSMS');
             $this->SetMessage($this->Lang('sms_enabled'));
             $this->RedirectToAdminTab('','','user_prefs');
@@ -117,7 +121,7 @@ if (isset($params['verify_code'])) {
         } else {
             $error_message = get_friendly_twilio_error($response);
             $message = ['class' => 'pageerrorcontainer', 'text' => $error_message];
-            audit($uid, $this->GetName(), 'SMS verification failed: ' . $error_message);
+            audit($uid, $this->GetName(), 'SMS verification failed');
         }
     }
 }
@@ -139,6 +143,7 @@ if (isset($params['send_verification'])) {
             ];
             
             $ch = curl_init($url);
+            curl_setopt($ch, CURLOPT_TIMEOUT, 10);
             curl_setopt($ch, CURLOPT_POST, true);
             curl_setopt($ch, CURLOPT_POSTFIELDS, http_build_query($data));
             curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
@@ -151,12 +156,12 @@ if (isset($params['send_verification'])) {
             $response = json_decode($result, true);
             
             if ($http_code >= 200 && $http_code < 300) {
-                TwoFactorUserMeta::update($uid, 'sms_phone_pending', $phone);
+                $_SESSION['twofactor_sms_pending'][$uid]['setup_sms'] = $phone;
                 $message = ['class' => 'pagemcontainer', 'text' => $this->Lang('verification_sent')];
             } else {
                 $error_message = get_friendly_twilio_error($response);
                 $message = ['class' => 'pageerrorcontainer', 'text' => $error_message];
-                audit($uid, $this->GetName(), 'SMS send verification failed: ' . $error_message);
+                audit($uid, $this->GetName(), 'SMS send verification failed');
             }
         }
     }
@@ -171,7 +176,7 @@ if (isset($params['disable'])) {
     }
     TwoFactorCore::disable_provider_for_user($uid, 'TwoFactorProviderSMS');
     TwoFactorUserMeta::delete($uid, 'sms_phone');
-    TwoFactorUserMeta::delete($uid, 'sms_phone_pending');
+    unset($_SESSION['twofactor_sms_pending'][$uid]['setup_sms']);
     $this->SetMessage($this->Lang('sms_disabled'));
     $this->RedirectToAdminTab('','','user_prefs');
     return;
@@ -179,7 +184,7 @@ if (isset($params['disable'])) {
 
 $phone = TwoFactorUserMeta::get($uid, 'sms_phone');
 $is_enabled = !empty($phone);
-$pending_phone = TwoFactorUserMeta::get($uid, 'sms_phone_pending');
+$pending_phone = $_SESSION['twofactor_sms_pending'][$uid]['setup_sms'] ?? null;
 
 $twilio_api_key = $this->GetPreference('twofactor_twilio_api_key', '');
 $twilio_api_secret = $this->GetPreference('twofactor_twilio_api_secret', '');

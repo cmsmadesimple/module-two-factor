@@ -33,6 +33,36 @@ class TwoFactorProviderSMS extends TwoFactorProvider
         return !empty($phone) && $sms_available == true;
     }
 
+    public static function check_setup_request($uid, $scope, array &$params): ?string
+    {
+        $actions = array_intersect(['disable', 'send_verification', 'verify_code', 'resend_code', 'change_phone'], array_keys($params));
+        if (!$actions) return null;
+        $mod = cms_utils::get_module('TwoFactor');
+        if (count($actions) !== 1 || !TwoFactorCore::valid_csrf($scope)) {
+            return $mod->Lang('error_invalid_csrf');
+        }
+
+        $send = isset($params['send_verification']) || isset($params['resend_code']);
+        if (!$send && !isset($params['verify_code'])) return null;
+        if (isset($params['send_verification'])) {
+            $input = $params['phone'] ?? '';
+            if (!is_string($input) || !preg_match('/^\+?[0-9 ().-]+$/D', trim($input))) {
+                return $mod->Lang('phone_format_help');
+            }
+            $params['phone'] = TwoFactorAPI::normalize_phone($input);
+            if (!TwoFactorAPI::validate_phone_format($params['phone'])) {
+                return $mod->Lang('phone_format_help');
+            }
+        } elseif (empty($_SESSION['twofactor_sms_pending'][$uid][$scope])) {
+            return $mod->Lang('invalid_code');
+        }
+        if (!$send && (!is_string($params['code'] ?? null) || !preg_match('/^[0-9]{4,10}$/D', trim($params['code'])))) {
+            return $mod->Lang('invalid_code');
+        }
+        $wait = TwoFactorCore::retry_after($uid, true, $send);
+        return $wait ? sprintf($mod->Lang('sms_setup_wait'), ceil($wait / 60)) : null;
+    }
+
     public function generate_and_send_code($user_id)
     {
         $phone = TwoFactorUserMeta::get($user_id, 'sms_phone');
@@ -63,6 +93,7 @@ class TwoFactorProviderSMS extends TwoFactorProvider
         ];
         
         $ch = curl_init($url);
+        curl_setopt($ch, CURLOPT_TIMEOUT, 10);
         curl_setopt($ch, CURLOPT_POST, true);
         curl_setopt($ch, CURLOPT_POSTFIELDS, http_build_query($data));
         curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
@@ -108,6 +139,7 @@ class TwoFactorProviderSMS extends TwoFactorProvider
         ];
         
         $ch = curl_init($url);
+        curl_setopt($ch, CURLOPT_TIMEOUT, 10);
         curl_setopt($ch, CURLOPT_POST, true);
         curl_setopt($ch, CURLOPT_POSTFIELDS, http_build_query($data));
         curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
@@ -140,6 +172,7 @@ class TwoFactorProviderSMS extends TwoFactorProvider
         $url = "https://verify.twilio.com/v2/Services/{$service_sid}";
         
         $ch = curl_init($url);
+        curl_setopt($ch, CURLOPT_TIMEOUT, 10);
         curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
         curl_setopt($ch, CURLOPT_USERPWD, "{$api_key}:{$api_secret}");
         

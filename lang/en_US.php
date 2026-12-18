@@ -5,6 +5,7 @@ $lang['change_primary_first'] = 'Choose a different primary method or explicitly
 $lang['factor_unavailable'] = 'No verification method is available. Contact your site administrator for account recovery.';
 $lang['settings_sign_in'] = 'To manage verification methods, sign in again and reopen TwoFactor settings within five minutes.';
 $lang['settings_login_link'] = 'Sign in again';
+$lang['sms_setup_wait'] = 'Too many verification requests. Try again in %d minute(s).';
 $lang['friendlyname'] = 'Two Factor';
 $lang['admindescription'] = 'Secure CMS Made Simple login with Two Factor Authentication (2FA)';
 $lang['param_user'] = 'User parameter for frontend integration';
