@@ -34,7 +34,7 @@ class TwoFactorProviderBackupCodes extends TwoFactorProvider
     {
         $codes = [];
         for ($i = 0; $i < $count; $i++) {
-            $codes[] = strtolower(bin2hex(random_bytes(4)));
+            $codes[] = implode('-', str_split(bin2hex(random_bytes(16)), 4));
         }
         return $codes;
     }
@@ -47,21 +47,49 @@ class TwoFactorProviderBackupCodes extends TwoFactorProvider
 
     public function set_codes($user_id, $codes)
     {
-        return TwoFactorUserMeta::update($user_id, 'backup_codes', $codes);
+        $hashes = array_map([self::class, 'hash_code'], $codes);
+        return TwoFactorUserMeta::with_user_lock($user_id, static function () use ($user_id, $hashes) {
+            return TwoFactorUserMeta::update($user_id, 'backup_codes', $hashes);
+        });
+    }
+
+    private static function hash_code($code)
+    {
+        $code = strtolower(str_replace('-', '', $code));
+        // Older codes have only 32 bits of entropy and need a slow salted hash.
+        return strlen($code) === 8 ? password_hash($code, PASSWORD_DEFAULT) : hash('sha256', $code);
     }
 
     public function validate_authentication($user_id, $params = [])
     {
-        $submitted_code = strtolower(preg_replace('/\s+/', '', $params['authcode'] ?? ''));
-        $codes = $this->get_codes($user_id);
-        
-        if (in_array($submitted_code, $codes)) {
-            $codes = array_diff($codes, [$submitted_code]);
-            $this->set_codes($user_id, array_values($codes));
-            return true;
-        }
-        
-        return false;
+        $input = $params['authcode'] ?? '';
+        if (!is_string($input)) return false;
+        $code = strtolower(preg_replace('/[\s-]+/', '', $input));
+        if (!preg_match('/^(?:[a-f0-9]{8}|[a-f0-9]{32})$/D', $code)) return false;
+
+        return TwoFactorUserMeta::with_user_lock($user_id, function () use ($user_id, $code) {
+            $remaining = [];
+            $matched = false;
+            foreach ($this->get_codes($user_id) as $stored) {
+                if (!is_string($stored)) return false;
+                $legacy = strlen($stored) === 8;
+                if (strlen($code) === 32) {
+                    $valid = hash_equals($stored, hash('sha256', $code));
+                } else {
+                    $valid = $legacy ? hash_equals($stored, $code) : password_verify($code, $stored);
+                }
+                if ($valid) {
+                    $matched = true;
+                } else {
+                    $remaining[] = $stored;
+                }
+            }
+            if (!$matched) return false;
+            foreach ($remaining as $index => $stored) {
+                if (strlen($stored) === 8) $remaining[$index] = self::hash_code($stored);
+            }
+            return (bool)TwoFactorUserMeta::update($user_id, 'backup_codes', $remaining);
+        });
     }
 
     public function user_setup_form($user_id)

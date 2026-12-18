@@ -1,4 +1,5 @@
 <?php
+$lang['error_saving_codes'] = 'Could not save your backup codes. Please try again.';
 # See LICENSE for full license information.
 $lang['friendlyname'] = 'Two Factor';
 $lang['admindescription'] = 'Secure CMS Made Simple login with Two Factor Authentication (2FA)';

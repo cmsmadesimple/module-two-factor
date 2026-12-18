@@ -26,7 +26,7 @@
 						<input type="hidden" name="twofactor_csrf" value="{$twofactor_csrf}" />
 						<fieldset>
 							<label for="authcode">Backup Code</label>
-							<input id="authcode" class="focus" placeholder="xxxxxxxx" name="{$actionid}authcode" type="text" size="15" value="" autocomplete="off" autofocus{if isset($locked_seconds) && $locked_seconds !== false} disabled{/if} />
+							<input id="authcode" class="focus" placeholder="xxxx-xxxx-…" name="{$actionid}authcode" type="text" size="39" value="" autocomplete="off" autofocus{if isset($locked_seconds) && $locked_seconds !== false} disabled{/if} />
 							{if $is_pro_active}
 							<div style="margin: 10px 0;">
 								<label style="font-weight: normal; font-size: 13px;">

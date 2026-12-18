@@ -6,6 +6,21 @@ class TwoFactorUserMeta
     const ENABLED_PROVIDERS_KEY = '_two_factor_enabled_providers';
     const PRIMARY_PROVIDER_KEY = '_two_factor_primary_provider';
 
+    // Serialize read/change/write across sessions, including the first insert.
+    public static function with_user_lock($user_id, callable $operation)
+    {
+        $db = cms_utils::get_db();
+        $name = hash('sha256', CMS_DB_PREFIX . 'twofactor:' . (int)$user_id);
+        if ((int)$db->GetOne('SELECT GET_LOCK(?, 3)', [$name]) !== 1) {
+            return false;
+        }
+        try {
+            return $operation();
+        } finally {
+            $db->GetOne('SELECT RELEASE_LOCK(?)', [$name]);
+        }
+    }
+
     public static function get($user_id, $key, $single = true)
     {
         $db = cms_utils::get_db();

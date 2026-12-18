@@ -10,7 +10,7 @@
   
   <div class="pageoverflow">
     <p class="pageinput">
-      <div style="background:#f5f5f5;padding:20px;font-family:monospace;font-size:14px;">
+      <div style="background:#f5f5f5;padding:20px;font-family:monospace;font-size:14px;overflow-wrap:anywhere;">
         {foreach $codes as $code}
           <div style="padding:5px;">{$code}</div>
         {/foreach}
@@ -32,7 +32,7 @@
   </div>
   
   <div class="pageoverflow">
-    <p class="pagetext"><strong>{$mod->Lang('codes_remaining')}:</strong> {count($codes)}</p>
+    <p class="pagetext"><strong>{$mod->Lang('codes_remaining')}:</strong> {$remaining}</p>
   </div>
   
   {form_start action='setup_backup_codes'}
