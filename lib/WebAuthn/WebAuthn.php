@@ -14,13 +14,15 @@ class WebAuthn
     private $rpName;
     private $rpId;
     private $rpIdHash;
+    private $origin;
 
     /**
      * @param string $rpName Relying Party display name
      * @param string $rpId   Relying Party ID (domain, e.g. "example.com")
      */
-    public function __construct($rpName, $rpId)
+    public function __construct($rpName, $rpId, $origin = null)
     {
+        $this->origin = $origin ?? 'https://' . $rpId;
         $this->rpName = $rpName;
         $this->rpId = $rpId;
         $this->rpIdHash = hash('sha256', $rpId, true);
@@ -34,6 +36,15 @@ class WebAuthn
     public function getRpId()
     {
         return $this->rpId;
+    }
+
+    public function acceptsOrigin($encoded): bool
+    {
+        if (!is_string($encoded)) return false;
+        $client = json_decode(self::base64UrlDecode($encoded));
+        return ($client->origin ?? null) === $this->origin
+            && (!property_exists($client, 'crossOrigin') || $client->crossOrigin === false)
+            && !property_exists($client, 'topOrigin');
     }
 
     public function createChallenge($length = 32)
@@ -140,6 +151,9 @@ class WebAuthn
     public function processCreate($clientDataJSON, $attestationObject, $challenge)
     {
         // 1. Decode and validate clientDataJSON
+        if (!$this->acceptsOrigin($clientDataJSON)) {
+            throw new \Exception('Unexpected WebAuthn origin');
+        }
         $clientDataRaw = self::base64UrlDecode($clientDataJSON);
         $clientData = json_decode($clientDataRaw);
         if (!$clientData) {
@@ -210,6 +224,9 @@ class WebAuthn
     public function processGet($clientDataJSON, $authenticatorData, $signature, $credentialPublicKey, $challenge, $prevSignCount = 0)
     {
         // 1. Decode and validate clientDataJSON
+        if (!$this->acceptsOrigin($clientDataJSON)) {
+            throw new \Exception('Unexpected WebAuthn origin');
+        }
         $clientDataRaw = self::base64UrlDecode($clientDataJSON);
         $clientData = json_decode($clientDataRaw);
         if (!$clientData) {

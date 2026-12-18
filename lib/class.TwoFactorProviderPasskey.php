@@ -42,7 +42,7 @@ class TwoFactorProviderPasskey extends TwoFactorProvider
     public function validate_authentication($user_id, $params = [])
     {
         $response = $params['webauthn_response'] ?? '';
-        if (empty($response)) return false;
+        if (!is_string($response) || $response === '') return false;
 
         // CMSMS form processing HTML-encodes values — decode before JSON parse
         $response = html_entity_decode($response, ENT_QUOTES, 'UTF-8');
@@ -53,11 +53,14 @@ class TwoFactorProviderPasskey extends TwoFactorProvider
         $decoded = json_decode($response, true);
         if (!$decoded || !isset($decoded['clientDataJSON'], $decoded['authenticatorData'], $decoded['signature'])) return false;
 
+        // Apply the same origin policy before any alternative credential lookup.
+        $webauthn = self::get_webauthn_instance();
+        if (!$webauthn->acceptsOrigin($decoded['clientDataJSON'])) return false;
+
         // Try base credential first
         $cred = $this->get_credential($user_id);
         if ($cred) {
             try {
-                $webauthn = self::get_webauthn_instance();
                 $result = $webauthn->processGet(
                     $decoded['clientDataJSON'],
                     $decoded['authenticatorData'],
@@ -279,10 +282,19 @@ class TwoFactorProviderPasskey extends TwoFactorProvider
     {
         $rootUrl = self::get_site_url();
         $parsed = parse_url($rootUrl);
-        $rpId = $parsed['host'] ?? 'localhost';
+        $rpId = strtolower($parsed['host'] ?? '');
+        $scheme = strtolower($parsed['scheme'] ?? '');
+        $loopback = in_array($rpId, ['localhost', '127.0.0.1', '[::1]'], true);
+        if (!$rpId || ($scheme !== 'https' && !($loopback && $scheme === 'http'))) {
+            throw new \Exception('Invalid WebAuthn site URL');
+        }
+        $origin = $scheme . '://' . $rpId;
+        if (isset($parsed['port']) && $parsed['port'] !== ($scheme === 'https' ? 443 : 80)) {
+            $origin .= ':' . $parsed['port'];
+        }
         $sitename = get_site_preference('sitename', 'CMS Made Simple');
 
-        return new WebAuthn($sitename, $rpId);
+        return new WebAuthn($sitename, $rpId, $origin);
     }
 
     public static function is_webauthn_supported()
