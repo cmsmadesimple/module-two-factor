@@ -135,6 +135,22 @@ class TwoFactorCore
         return TwoFactorUserMeta::set_primary_provider($user_id, $provider_key);
     }
 
+    // Only the CMS password check or completed login verification starts this window.
+    public static function confirm_settings_access($user_id): void
+    {
+        $_SESSION['twofactor_settings_auth'] = [
+            'uid' => (int)$user_id,
+            'expires' => time() + 300,
+        ];
+    }
+
+    public static function can_manage_methods($user_id): bool
+    {
+        $auth = $_SESSION['twofactor_settings_auth'] ?? null;
+        return $user_id > 0 && ($auth['uid'] ?? null) === (int)$user_id
+            && ($auth['expires'] ?? 0) > time();
+    }
+
     // Reserve a slot before checking a code so concurrent sessions share the limit.
     public static function retry_after($user_id, bool $reserve = false, bool $delivery = false): int
     {

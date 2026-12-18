@@ -3,6 +3,15 @@
 if( !defined('CMS_VERSION') ) exit;
 if( !$this->CheckPermission(TwoFactor::USE_PERM) ) return;
 
+header('Cache-Control: no-store');
+if (!TwoFactorCore::can_manage_methods(get_userid(false))) {
+    $login_url = cms_utils::get_config()['admin_url'] . '/login.php';
+    echo '<p class="information">' . htmlspecialchars($this->Lang('settings_sign_in'), ENT_QUOTES, 'UTF-8')
+        . ' <a href="' . htmlspecialchars($login_url, ENT_QUOTES, 'UTF-8') . '">'
+        . htmlspecialchars($this->Lang('settings_login_link'), ENT_QUOTES, 'UTF-8') . '</a></p>';
+    return;
+}
+
 $tpl = $smarty->CreateTemplate($this->GetTemplateResource('user_prefs.tpl'), null, null, $smarty);
 
 // Check if 2FA is being enforced and user doesn't have it enabled

@@ -77,6 +77,8 @@
 <p>Go to <strong>My Preferences > TwoFactor > Security Keys</strong> tab to register additional keys.</p>
 {/if}
 
+<p>Open your TwoFactor settings within five minutes of signing in to add, change or remove verification methods. If the window expires, sign in again before making changes.</p>
+
 <h3>Login Flow</h3>
 <ol>
   <li>Enter username and password as normal</li>

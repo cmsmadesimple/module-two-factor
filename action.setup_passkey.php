@@ -2,6 +2,10 @@
 # See LICENSE for full license information.
 if (!defined('CMS_VERSION')) exit;
 if (!$this->CheckPermission(TwoFactor::USE_PERM)) return;
+if (!TwoFactorCore::can_manage_methods(get_userid(false))) {
+    $this->RedirectToAdminTab('', '', 'user_prefs');
+    return;
+}
 
 if (isset($params['cancel'])) {
     $this->RedirectToAdminTab('', '', 'user_prefs');

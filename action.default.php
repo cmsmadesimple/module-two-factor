@@ -61,6 +61,7 @@ if (TwoFactor::IsProActive() && class_exists('TwoFactorTrustedDevice') && TwoFac
         $rememberme = $_SESSION['twofactor_rememberme'] ?? 0;
 
         $key = $login_ops->finalize_authentication($user, $effective_user);
+        TwoFactorCore::confirm_settings_access($uid);
         unset($_SESSION['cms_pending_auth_userid'], $_SESSION['cms_pending_effective_userid'], $_SESSION['cms_pending_auth_time']);
         
         if ($rememberme) {
@@ -197,6 +198,7 @@ if ($reserve && $locked_seconds === false) {
             $rememberme = $_SESSION['twofactor_rememberme'] ?? 0;
 
             $key = $login_ops->finalize_authentication($user, $effective_user);
+            TwoFactorCore::confirm_settings_access($uid);
             unset($_SESSION['cms_pending_auth_userid'], $_SESSION['cms_pending_effective_userid'], $_SESSION['cms_pending_auth_time']);
 
             if ($rememberme) {

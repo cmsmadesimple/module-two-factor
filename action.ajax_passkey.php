@@ -21,6 +21,10 @@ $send_json = static function ($data): never {
     exit;
 };
 
+if (!TwoFactorCore::can_manage_methods($uid)) {
+    $send_json(['success' => false, 'error' => $this->Lang('settings_sign_in')]);
+}
+
 if (in_array($op, ['register', 'remove'], true) && !TwoFactorCore::valid_csrf('passkey_' . $op)) {
     $send_json(['success' => false, 'error' => $this->Lang('error_invalid_csrf')]);
 }
